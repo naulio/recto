@@ -26,6 +26,7 @@ Les textes à expliquer (Descartes, Bergson, Baudelaire) viennent de Wikisource,
 
 ### Spécialité HLP
 
+- **Pas de cloisonnement** : chaque texte garde sa nature (littéraire ou philosophique) mais se lit sous les deux angles. Il apparaît en Littérature et en Philosophie ; sur sa fiche, « Lecture littéraire / Lecture philosophique » change la question d'interprétation, les liens vers le cours de la discipline et le plan détaillé. Au bac blanc, tous les textes sont proposés quelle que soit la discipline ; une question propre à un angle (celle du manuel) devient un sujet à part.
 - **Textes et auteurs** : les 18 textes du chapitre 1 (*Éducation, transmission et émancipation*) en fiches (thèse, arguments, citations exactes, rapprochements, oppositions), une fiche par auteur, toutes les citations. Dates, œuvres et références sont vérifiées dans des sources fiables.
 - **Cours de littérature, chapitre 1** : *Éducation, transmission et émancipation* (l'éducation est-elle neutre ?) : 29 pages (dix textes de Rabelais à Arendt, leurs mouvements, leurs procédés, six comparaisons), 10 fiches, 314 exercices.
 - **Cours de philosophie, chapitre 1** : *Éducation, émancipation et transmission* : 32 pages, 35 fiches, 191 exercices, 10 sujets d'essai. Dates et attributions vérifiées dans des sources fiables ; ce qui ne peut pas l'être n'est pas affiché.

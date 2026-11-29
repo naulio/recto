@@ -4,7 +4,7 @@
   /* =========================================================
      Bibliothèque (livres et leçons) et chargement à la demande
      ========================================================= */
-  const V = "20"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
+  const V = "21"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
   const LIB = ((window.RECTO_LIBRARY && window.RECTO_LIBRARY.items) || []).map(m => Object.assign({ type: "livre" }, m));
   /* Deux espaces : la philosophie du tronc commun (par défaut) et la spécialité HLP (space: "hlp") */
   const inTC = m => !!m && (!m.space || m.space === "tc");
@@ -592,7 +592,9 @@
   function coverHTML(meta, cls) {
     const sm = store.get(kSum(meta.id));
     const k = KIND[meta.type] || KIND.livre;
-    const top = meta.type === "lecon" ? (meta.subject || "Leçon") : [meta.subject, meta.year].filter(Boolean).join(" · ");
+    /* Deux cours HLP peuvent porter sur le même chapitre : la discipline les distingue */
+    const disc = { litterature: "Littérature", philosophie: "Philosophie" }[meta.discipline];
+    const top = meta.type === "lecon" ? [meta.subject || "Leçon", disc].filter(Boolean).join(" · ") : [meta.subject, meta.year].filter(Boolean).join(" · ");
     return `<button class="cover ${meta.type === "lecon" ? "lesson" : ""} ${cls || ""}" data-book="${meta.id}" style="--tone:${meta.tone || "#1d1d1f"}">
       <span class="cv-kind">${k.one}</span>
       <span class="cv-top">${esc(top)}</span>

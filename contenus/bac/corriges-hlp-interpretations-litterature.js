@@ -178,5 +178,25 @@ Object.assign(window.RECTO_CORRIGES, {
       ] }
     ],
     conclusion: "Les travaux exposés révèlent une éducation qui sépare les sexes et prépare chacun à une place : les ouvrages de main pour les filles, l'atelier pour les garçons. L'ironie de Claudine dénonce cette répartition, dont Mill analysait déjà les causes en 1869."
+  },
+  /* Le même texte, sous l'angle littéraire : l'image, le rythme, la chute */
+  "I-tocqueville-uniformiser-lit": {
+    intro: "Dans De la démocratie en Amérique, Tocqueville consacre quelques lignes à l'éducation dans les sociétés démocratiques. Le passage est bref, mais chaque mot porte : il fait voir ce qu'il affirme. Quand l'État prend en charge l'éducation, émancipe-t-il les individus ou les rend-il semblables ? Lu comme un texte littéraire, le passage répond par ses images et son rythme : un État qui s'empare de l'enfant, une phrase qui glisse du constat à l'alerte, une chute où l'uniformité efface la liberté.",
+    parties: [
+      { titre: "I. Une image saisissante : l'enfant pris à sa mère", args: [
+        { idee: "La gradation « reçoit et souvent prend » change l'accueil en saisie : l'État ne se contente pas d'instruire, il s'empare.", ref: "l. 2-3" },
+        { idee: "L'enfant pris « des bras de sa mère » donne à l'analyse politique une force affective : le lecteur voit une séparation.", ref: "l. 2-3" },
+        { idee: "Les « agents » de l'État remplacent la mère : le mot administratif, froid, s'oppose à la tendresse des bras.", ref: "l. 3" }
+      ], transition: "De ce geste, le texte passe à ce que l'État fait des esprits." },
+      { titre: "II. Du constat à l'alerte", args: [
+        { idee: "Le passage s'ouvre sur un constat neutre, presque administratif : l'éducation est devenue, comme la charité, « une affaire nationale ».", ref: "l. 1-2" },
+        { idee: "L'État devient le sujet des verbes : il se charge d'« inspirer » des sentiments et de « fournir » des idées, comme on livre une marchandise.", ref: "l. 3-5" }
+      ], transition: "Cette progression conduit à une chute qui condamne." },
+      { titre: "III. Une chute qui efface la liberté", args: [
+        { idee: "La comparaison « dans les études comme dans tout le reste » étend l'uniformité à toute la société : l'école n'est qu'un exemple.", ref: "l. 5" },
+        { idee: "La phrase finale unit « la diversité comme la liberté » et les fait disparaître « chaque jour » : une perte lente, presque invisible.", ref: "l. 5-6" }
+      ] }
+    ],
+    conclusion: "Sous l'angle littéraire, le passage convainc moins par des arguments que par une image et un rythme : l'enfant pris à sa mère, l'État qui fournit des idées, la liberté qui s'efface chaque jour. Il fait sentir qu'un État qui uniformise n'émancipe pas."
   }
 });

@@ -39,7 +39,10 @@ ok(hugo && hugo.list.filter(s => s.kind === "interp").length >= 4, "Hugo : au mo
 hugo.list.forEach(s => ok(s.modele, `${s.id} : plan modèle ou corrigé`));
 Object.keys(P.essais).forEach(id => ok(cat.S[id], `essai ${id} rattaché à un sujet du dossier`));
 const textes = cat.sets.find(s => s.id === "textes");
-ok(textes && textes.list.length === H.texts.length - P.ensembles.reduce((n, e) => n + e.textes.length, 0), "un sujet d'interprétation par autre texte étudié");
+const covered = new Set([].concat(...P.ensembles.map(e => e.textes)));
+const expected = new Set([].concat(...H.texts.filter(t => !covered.has(t.id)).map(t => ["litterature", "philosophie"].map(d => win.Recto.hlpData.interpId(t, d))))).size;
+ok(textes && textes.list.length === expected, `un sujet par autre texte, et un de plus quand l'autre angle a sa propre question (${textes.list.length}/${expected})`);
+ok(textes.list.filter(s => s.angle).every(s => /^lecture (littéraire|philosophique)$/.test(s.angle)), "les sujets propres à un angle le disent");
 ok(cat.sets.some(s => s.id === "philo" && s.list.length >= 5), "essais de philosophie repris du cours");
 const ids = Object.keys(cat.S);
 ok(new Set(ids).size === ids.length, "identifiants de sujets uniques");

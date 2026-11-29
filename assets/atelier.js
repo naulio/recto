@@ -90,7 +90,8 @@
     const add = s => { S[s.id] = s; return s; };
     const chs = H.active.map(c => c.id);
     const POOL = ["litterature", "philosophie"].map(disc => pool(H, books, { disc, chs, texts: [] }));
-    const allInterp = [].concat(...POOL.map(p => p.interp));
+    /* Chaque texte se lit sous les deux angles : une même question ne donne qu'un sujet */
+    const allInterp = [].concat(...POOL.map(p => p.interp)).filter((x, i, l) => l.findIndex(y => y.id === x.id) === i);
     P.ensembles.forEach(e => {
       const dos = H.DOS[e.dossier], list = [];
       (dos ? dos.essais : []).forEach(es => {
@@ -104,14 +105,13 @@
     });
     const covered = new Set([].concat(...P.ensembles.map(e => e.textes)));
     const interp = [], essais = [];
-    ["litterature", "philosophie"].forEach((disc, n) => {
-      const p = POOL[n];
-      p.interp.filter(x => !covered.has(x.t)).forEach(x => {
-        const t = H.T[x.t];
-        interp.push(add({ id: x.id, set: "textes", kind: "interp", q: x.q, modele: K[x.id] || ((P.modeles || {})[x.id] || {}).modele, mots: ((P.modeles || {})[x.id] || {}).mots, textes: [x.t], group: t.a.short + " · " + t.title }));
-      });
-      if (disc === "philosophie") p.essai.filter(x => !S[x.id]).forEach(x => essais.push(add({ id: x.id, set: "philo", kind: "essai", q: x.q, prob: x.prob, plan: x.plan, modele: K[x.id], textes: x.tx, conseils: x.pieges })));
+    /* Un sujet par texte ; un second quand l'autre angle a sa propre question (celle du manuel) */
+    allInterp.filter(x => !covered.has(x.t)).sort((a, b) => H.texts.indexOf(H.T[a.t]) - H.texts.indexOf(H.T[b.t])).forEach(x => {
+      const t = H.T[x.t], alt = x.id !== "I-" + x.t;
+      interp.push(add({ id: x.id, set: "textes", kind: "interp", q: x.q, modele: K[x.id] || ((P.modeles || {})[x.id] || {}).modele, mots: ((P.modeles || {})[x.id] || {}).mots, textes: [x.t], group: t.a.short + " · " + t.title,
+        angle: alt ? (x.disc === "litterature" ? "lecture littéraire" : "lecture philosophique") : "" }));
     });
+    POOL[1].essai.filter(x => !S[x.id]).forEach(x => essais.push(add({ id: x.id, set: "philo", kind: "essai", q: x.q, prob: x.prob, plan: x.plan, modele: K[x.id], textes: x.tx, conseils: x.pieges })));
     sets.push({ id: "textes", label: "Autres textes", list: interp });
     if (essais.length) sets.push({ id: "philo", label: "Essais philo", list: essais });
     return { S, sets };
@@ -239,7 +239,7 @@
       last = s.group || last;
       const n = best(s.id);
       return head + `<li class="at-row"><a href="#/atelier/ecrire/${encodeURIComponent(s.id)}">
-        <span class="tag ${s.kind === "essai" ? "at-essai" : "at-interp"}">${KL(s.kind)}</span><span class="at-q">${esc(s.q)}</span>
+        <span class="tag ${s.kind === "essai" ? "at-essai" : "at-interp"}">${KL(s.kind)}</span><span class="at-q">${esc(s.q)}${s.angle ? ` <small class="at-ang">${esc(s.angle)}</small>` : ""}</span>
         <span class="at-st">${n != null ? `<b class="tabnum">${n}/20</b>` : done(s.id) ? "Fait" : hasDraft(s.id) ? "Brouillon" : s.modele ? "Corrigé" : ""}</span></a>
         ${set.id === "perso" ? `<button class="at-del" data-del="${s.id}" aria-label="Supprimer ce sujet">${ICON.close}</button>` : ""}</li>`;
     }).join("");

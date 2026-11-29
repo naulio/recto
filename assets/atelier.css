@@ -283,3 +283,4 @@ a.at-entry:hover { text-decoration: none; background: color-mix(in srgb, var(--t
 /* Cartes de la vue « Appliquer » qui mènent à l'atelier */
 a.q-card { color: var(--text); }
 a.q-card:hover { text-decoration: none; }
+.at-ang { display: inline-block; margin-left: 0.375rem; font-family: var(--font); font-size: 0.75rem; color: var(--teal); font-weight: 600; }

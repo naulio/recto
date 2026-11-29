@@ -216,5 +216,25 @@ Object.assign(window.RECTO_CORRIGES, {
         ] }
     ],
     conclusion: "Pour Héritier, les différences de caractère entre hommes et femmes ne sont pas naturelles : dès le berceau, des modèles de formatage apprennent aux uns à être satisfaits, aux autres à attendre. L'éducation commence avant l'école, dans la famille, et reproduit les inégalités sous couvert de nature. Mill dénonçait déjà une éducation qui dresse les femmes « à ne pas vouloir par elles-mêmes »."
+  },
+  /* Le même texte, sous l'angle philosophique : la question du manuel */
+  "I-peguy-hussards-philo": {
+    intro: "Dans L'Argent (1913), Péguy se souvient des jeunes instituteurs de son enfance et en fait des « hussards noirs ». Le texte conduit à une question : quels rôles jouent les mythes dans le respect que nous vouons aux institutions ? Une institution, l'école ou la République, est une organisation abstraite ; un mythe lui donne un visage et une histoire. Le texte montre que le mythe incarne l'institution, qu'il suscite l'adhésion, mais qu'un respect fondé sur lui seul resterait aveugle.",
+    parties: [
+      { titre: "I. Le mythe donne un visage à l'institution", args: [
+        { idee: "La République abstraite prend corps dans de jeunes maîtres « beaux comme des hussards noirs » : on respecte d'abord ce que l'on voit.", ref: "l. 1" },
+        { idee: "L'uniforme, « une sorte d'uniforme militaire encore plus sévère », rend visible l'autorité civique de l'école.", ref: "l. 8-10" }
+      ], transition: "Voir l'institution ne suffit pas : il faut aussi s'y attacher." },
+      { titre: "II. Le mythe suscite l'adhésion", args: [
+        { idee: "Les maîtres sont « les enfants de la République » : la filiation fait de l'institution une famille, que l'on respecte comme on aime.", ref: "l. 12" },
+        { idee: "L'École normale devient « un immense dépôt, gouvernemental, de jeunesse et de civisme » : le mythe donne à l'État force et continuité.", ref: "l. 17-18" },
+        { idee: "Le souvenir ébloui de l'enfant transmet l'admiration : le respect naît de l'émotion autant que de la raison.", ref: "souvenir de 1880" }
+      ], transition: "Un respect fondé sur la seule émotion reste pourtant fragile." },
+      { titre: "III. Un respect qui demande aussi la lucidité", args: [
+        { idee: "Le mythe idéalise : il passe sous silence ce que l'école a pu avoir de dur, que décrivent Balzac ou Flaubert.", ref: "Balzac, Louis Lambert ; Flaubert, Madame Bovary" },
+        { idee: "Un respect durable juge l'institution sur ses actes : comme le demande l'encadré sur Diderot, pas de justice « sans lumières ».", ref: "encadré de la lettre de Ferry" }
+      ] }
+    ],
+    conclusion: "Le texte de Péguy montre que les mythes donnent un visage aux institutions et suscitent un respect fait d'admiration et d'attachement. Ce respect ne devient légitime que s'il accepte d'être éclairé : le mythe fonde l'adhésion, la raison doit en juger."
   }
 });

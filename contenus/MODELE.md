@@ -97,7 +97,7 @@ Règle : un sujet n'est tiré que si **toutes** ses notions sont cochées. Pour 
 
 ## 4. Spécialité HLP
 
-**Un texte étudié** : une entrée dans `texts` de `contenus/hlp/hlp.js` (identification, compréhension, `citations` exactes et courtes, `complement` pour les connaissances ajoutées). Un auteur nouveau : une entrée dans `authors`. Les exercices « S'entraîner sur les textes » sont générés tout seuls.
+**Un texte étudié** : une entrée dans `texts` de `contenus/hlp/hlp.js` ; `discipline` y est sa nature (littéraire ou philosophique), le texte reste lisible sous les deux angles. Une question d'interprétation propre à un angle se déclare dans `manuel.bac` (`k: "Interprétation philosophique"` ou `"Interprétation littéraire"`) ; son corrigé a pour clé `I-<texte>-philo` ou `I-<texte>-lit` (identification, compréhension, `citations` exactes et courtes, `complement` pour les connaissances ajoutées). Un auteur nouveau : une entrée dans `authors`. Les exercices « S'entraîner sur les textes » sont générés tout seuls.
 
 **Un chapitre** : retirer `planned: true` de son entrée dans `chapters` et lui donner `n`, `question`, `periode`, `presentation`.
 

@@ -187,15 +187,24 @@ console.log(`  ${CM.id} : ${pages.length} pages · ${Object.keys(CN).length} fic
 });
 
 /* ------------------------------------------------------------------ */
-section("7. Bac blanc HLP : discipline, chapitres et textes respectés");
+section("7. Bac blanc HLP : chapitres et textes respectés, chaque texte lisible sous les deux angles");
 const HB = HD.prepare(win.RECTO_HLP, LIB), BK = { "hlp-ch1-education": CB };
 const philo = HB.texts.filter(t => t.discipline === "philosophie"), litt = HB.texts.filter(t => t.discipline === "litterature");
 const P0 = HD.bacPool(HB, BK, { disc: "philosophie", chs: ["ch1"], texts: [] });
-ok(P0.interp.length === philo.length, `philosophie : une interprétation par texte de philosophie (${P0.interp.length})`);
+ok(P0.interp.length === HB.texts.length, `philosophie : une interprétation par texte, quelle que soit sa nature (${P0.interp.length})`);
 ok(P0.essai.length === 10, `philosophie : les 10 sujets d'essai du cours (${P0.essai.length})`);
 const PL = HD.bacPool(HB, BK, { disc: "litterature", chs: ["ch1"], texts: [] });
-ok(PL.essai.length === 5 && PL.essai.every(s => s.dossier === "hugo-poesie" && s.disc === "litterature" && s.tx.every(id => HB.T[id].discipline === "litterature")), `littérature : les 5 sujets d'essai du dossier Hugo, aucun venu du cours de philosophie (${PL.essai.length})`);
-ok(PL.interp.every(s => HB.T[s.t].discipline === "litterature" && s.disc === "litterature"), "littérature : interprétations sur des textes de littérature");
+ok(PL.essai.length === 5 && PL.essai.every(s => s.dossier === "hugo-poesie" && s.disc === "litterature" && s.tx.every(id => HB.T[id])), `littérature : les 5 sujets d'essai du dossier Hugo, aucun venu du cours de philosophie (${PL.essai.length})`);
+ok(PL.interp.length === HB.texts.length && PL.interp.every(s => s.disc === "litterature"), "littérature : une interprétation par texte, quelle que soit sa nature");
+/* Pas de cloisonnement : même question sous les deux angles = un seul sujet ; question propre à un angle = un sujet à part */
+HB.texts.forEach(t => {
+  const a = P0.interp.find(s => s.t === t.id), b = PL.interp.find(s => s.t === t.id);
+  ok(a && b && ((a.q === b.q) === (a.id === b.id)), `${t.id} : identifiant d'interprétation cohérent entre les deux angles`);
+});
+const pgP = P0.interp.find(s => s.t === "peguy-hussards"), pgL = PL.interp.find(s => s.t === "peguy-hussards");
+ok(pgP.doc && /mythes/.test(pgP.q) && pgP.id !== pgL.id && pgL.q === HB.T["peguy-hussards"].problematique, "Péguy : la question philosophique du manuel sous l'angle philosophique, la question de la fiche sous l'angle littéraire");
+const rsL = PL.interp.find(s => s.t === "rousseau-perfectibilite"), rsP = P0.interp.find(s => s.t === "rousseau-perfectibilite");
+ok(rsL.id === rsP.id, "Rousseau : même question sous les deux angles, un seul sujet et un seul corrigé");
 ok(PL.essai.every(s => s.tx.includes("hugo-chaque-enfant") || s.tx.includes("hugo-contemplations")), "littérature : chaque sujet du dossier mobilise un poème de Hugo");
 ok(HD.bacPool(HB, BK, { disc: "philosophie", chs: [], texts: [] }).interp.length === 0, "aucun chapitre choisi : aucun sujet");
 const N = { epreuve: [1, 1], interpretation: [2, 0], essai: [0, 3] };
@@ -206,10 +215,10 @@ Object.keys(N).forEach(fmt => {
       const r = HD.bacDraw(HB, BK, { disc: "philosophie", chs: ["ch1"], texts }, fmt, []);
       hdraws++;
       ok(r.interp.length === Math.min(N[fmt][0], texts.length || 99) && r.essai.length === N[fmt][1], `${fmt} (${texts.join("+") || "tous"}) : nombre de sujets`);
-      r.interp.forEach(s => ok(HB.T[s.t].discipline === "philosophie" && (!texts.length || texts.includes(s.t)), `${fmt} : interprétation dans la sélection (${s.t})`));
+      r.interp.forEach(s => ok(s.disc === "philosophie" && (!texts.length || texts.includes(s.t)), `${fmt} : interprétation dans la sélection (${s.t})`));
       /* Épreuve complète : interprétation de philosophie, essai de littérature (comme à l'épreuve) */
       const ed2 = fmt === "epreuve" ? "litterature" : "philosophie";
-      r.essai.forEach(s => ok(s.disc === ed2 && s.tx.every(id => HB.T[id].discipline === ed2), `${fmt} : essai en ${ed2}, sans texte de l'autre discipline`));
+      r.essai.forEach(s => ok(s.disc === ed2 && s.tx.every(id => HB.T[id]), `${fmt} : essai en ${ed2}, textes existants`));
       if (fmt !== "epreuve" && texts.length === 1 && r.essai.length) ok(r.essai[0].tx.includes(texts[0]), `${fmt} : l'essai mobilise le texte choisi (${texts[0]})`);
       const ids = r.interp.concat(r.essai).map(s => s.id);
       ok(new Set(ids).size === ids.length, `${fmt} : pas de sujet en double`);

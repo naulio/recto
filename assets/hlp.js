@@ -9,9 +9,12 @@
   const Recto = window.Recto = window.Recto || {};
   const C = Recto.core;
   const DISCS = ["litterature", "philosophie"];
+  /* Pas de cloisonnement : tout texte se lit sous l'angle littéraire ou philosophique.
+     « discipline » reste la nature du texte (littéraire ou philosophique) ; l'angle se choisit. */
+  const NATURE = { litterature: "Texte littéraire", philosophie: "Texte philosophique" };
   const label = t => `${t.a.short} · « ${t.title} »`;
   /* Préparation des données et génération des exercices : sans interface, testées par tests/verifier.js */
-  Recto.hlpData = { prepare, corpusBook, bacPool, bacDraw };
+  Recto.hlpData = { prepare, corpusBook, bacPool, bacDraw, angleQ, interpId };
   if (!C) return;
   const { $, $$, esc, toast, store, X, ICON } = C;
 
@@ -39,6 +42,16 @@
     if (H) return cb();
     C.loadBook("hlp-textes", err => { if (err || !H) return toast("Impossible de charger la spécialité HLP."); cb(); });
   }
+  /* La question d'interprétation d'un texte sous un angle : celle du manuel pour cet angle, sinon la question de la fiche */
+  function angleQ(t, d) {
+    const other = d === "litterature" ? /philosoph/i : /littéra/i;
+    const doc = ((t.manuel && t.manuel.bac) || []).find(b => /interpr/i.test(b.k) && !other.test(b.k));
+    return { q: doc ? doc.q : t.problematique, doc: !!doc };
+  }
+  /* Même question sous les deux angles : un seul sujet (et un seul corrigé) ; sinon un sujet par angle */
+  function interpId(t, d) {
+    return angleQ(t, d).q === angleQ(t, t.discipline).q ? "I-" + t.id : "I-" + t.id + (d === "litterature" ? "-lit" : "-philo");
+  }
   function prepare(D, lib) {
     const T = {}, A = {}, CH = {};
     D.authors.forEach(a => { A[a.id] = a; a.texts = []; });
@@ -46,7 +59,7 @@
     /* Ordre de lecture : par chapitre, puis littérature avant philosophie, puis chronologique */
     const chi = id => D.chapters.findIndex(c => c.id === id);
     D.texts.sort((a, b) => chi(a.chapter) - chi(b.chapter) || DISCS.indexOf(a.discipline) - DISCS.indexOf(b.discipline) || a.yearN - b.yearN);
-    D.texts.forEach(t => { T[t.id] = t; t.a = A[t.author]; t.a.texts.push(t); t.disc = D.disciplines[t.discipline]; t.ch = CH[t.chapter]; });
+    D.texts.forEach(t => { T[t.id] = t; t.a = A[t.author]; t.a.texts.push(t); t.disc = D.disciplines[t.discipline]; t.nature = NATURE[t.discipline]; t.ch = CH[t.chapter]; });
     D.authors.forEach(a => { a.texts.sort((x, y) => x.yearN - y.yearN); a.discs = [...new Set(a.texts.map(t => t.discipline))]; });
     const cites = [];
     D.texts.forEach(t => t.citations.forEach((c, i) => cites.push(Object.assign({ text: t, i, who: c.who || t.a.short }, c))));
@@ -170,7 +183,7 @@
         <h2>Chapitre ${ch.n} · ${esc(ch.title)}</h2>
         <p class="hh-q">${esc(ch.question)}</p>
         <p class="small muted">${esc(ch.periode)}</p>
-        <div class="hh-disc">${DISCS.map(d => `<a class="hh-d" href="#/hlp/${d}" style="--tone:${tone(d)}"><b>${esc(H.disciplines[d].title)}</b><span>${nd(d)} textes · ${H.courses(d).length ? H.courses(d).length + " cours" : "cours à importer"}</span><small>${esc([...new Set(H.texts.filter(t => t.discipline === d && t.chapter === ch.id).sort((a, b) => a.yearN - b.yearN).map(t => t.a.short))].join(", "))}</small></a>`).join("")}</div>
+        <div class="hh-disc">${DISCS.map(d => `<a class="hh-d" href="#/hlp/${d}" style="--tone:${tone(d)}"><b>${esc(H.disciplines[d].title)}</b><span>${nd(d)} textes ${d === "litterature" ? "littéraires" : "philosophiques"} · tous lisibles ici · ${H.courses(d).length ? H.courses(d).length + " cours" : "cours à importer"}</span><small>${esc([...new Set(H.texts.filter(t => t.discipline === d && t.chapter === ch.id).sort((a, b) => a.yearN - b.yearN).map(t => t.a.short))].join(", "))}</small></a>`).join("")}</div>
         <div class="hh-foot"><button class="btn ghost sm" id="chPres">Présentation du chapitre</button><span class="small muted">Ensuite : ${esc(H.chapters.filter(c => c.planned).slice(0, 2).map(c => c.title).join(" · "))}…</span></div>
       </div>
       <a class="card hh-bac hh-atelier open" href="#/atelier"><span class="hh-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></span><div><div class="eyebrow">Atelier · Plan détaillé</div><b>Victor Hugo et les autres textes</b><span>Écrire un plan, le comparer au corrigé, rejouer : jeux, sprint, la veille.</span></div>${C.ICON.chev}</a>
@@ -198,7 +211,10 @@
   function disc(root, prm) {
     const d = prm.sub, D = H.disciplines[d];
     const ch = H.CH[prm.ch] && !H.CH[prm.ch].planned ? H.CH[prm.ch] : H.active[0];
-    const texts = H.texts.filter(t => t.discipline === d && t.chapter === ch.id).sort((a, b) => a.yearN - b.yearN);
+    /* Tous les textes du chapitre : ceux de cette nature d'abord, puis les autres, à lire sous cet angle */
+    const texts = H.texts.filter(t => t.chapter === ch.id).sort((a, b) => (a.discipline !== d) - (b.discipline !== d) || a.yearN - b.yearN);
+    const own = texts.filter(t => t.discipline === d), alt = texts.filter(t => t.discipline !== d);
+    const angleW = d === "litterature" ? "littéraire" : "philosophique";
     const authors = [...new Set(texts.map(t => t.author))].map(id => H.A[id]);
     const courses = H.courses(d).filter(m => !m.chapter || m.chapter === ch.id);
     const quotes = texts.map(t => Object.assign({ text: t }, t.citations[0]));
@@ -212,7 +228,7 @@
         <div class="hd-sec">Chapitres</div>
         <div class="hd-chs">${H.chapters.map(c => c.planned
           ? `<div class="hd-ch off" title="Programme officiel"><span class="r">·</span><span class="t">${esc(c.title)}</span><span class="s">à venir</span></div>`
-          : `<a class="hd-ch ${c === ch ? "on" : ""}" href="#/hlp/${d}?ch=${c.id}"><span class="r">${c.n}</span><span class="t">${esc(c.title)}</span><span class="s">${H.texts.filter(t => t.discipline === d && t.chapter === c.id).length} textes</span></a>`).join("")}</div>
+          : `<a class="hd-ch ${c === ch ? "on" : ""}" href="#/hlp/${d}?ch=${c.id}"><span class="r">${c.n}</span><span class="t">${esc(c.title)}</span><span class="s">${H.texts.filter(t => t.chapter === c.id).length} textes</span></a>`).join("")}</div>
       </aside>
       <div class="card hd-main scroll">
         <header class="hd-head"><div class="eyebrow">Chapitre ${ch.n} · ${esc(D.title)}</div><h2>${esc(ch.title)}</h2><p class="hh-q">${esc(ch.question)}</p></header>
@@ -220,7 +236,9 @@
           ? courses.map(m => { const sm = store.get(C.kSum(m.id)) || {}; return `<div class="hd-course big" style="--tone:${m.tone || D.tone}"><div class="hd-c-t"><b>${esc(m.title)}</b>${sm.answered ? `<span class="tabnum">${sm.pct} % maîtrisé</span>` : ""}</div><span>${esc(m.tagline || "")}</span><div class="hd-acts"><a class="btn primary" href="#/${m.id}/cours">Cours</a><a class="btn secondary" href="#/${m.id}/plan">Plan</a><a class="btn secondary" href="#/${m.id}/train">Exercices</a><a class="btn secondary" href="#/${m.id}/reflexion">Sujets</a><a class="btn ghost" href="#/hlp/bac">Bac blanc</a></div></div>`; }).join("")
           : `<div class="hd-empty"><b>Cours à venir.</b><div class="hd-acts"><button class="btn secondary" data-train-texts>S'entraîner sur les textes</button><a class="btn ghost" href="#/hlp/bac">Bac blanc</a></div></div>`}</section>
         <section class="hd-block"><h3>Plan détaillé</h3><a class="hd-course big at-entry" href="#/atelier" style="--tone:${D.tone}"><div class="hd-c-t"><b>Atelier · ${d === "litterature" ? "Victor Hugo et les autres textes" : "interprétations et essais"}</b></div><span>Écrire un plan ou une copie, le comparer au corrigé ; jeux et planning de la veille.</span></a></section>
-        <section class="hd-block"><h3>Textes étudiés <span class="n">${texts.length}</span>${texts.length ? `<button class="btn ghost sm hd-h-btn" data-train-texts>S'entraîner</button>` : ""}</h3><div class="tx-list">${texts.map(textRow).join("")}</div></section>
+        <section class="hd-block"><h3>Textes étudiés <span class="n">${texts.length}</span>${texts.length ? `<button class="btn ghost sm hd-h-btn" data-train-texts>S'entraîner</button>` : ""}</h3>
+          ${own.length ? `<div class="hd-sub">${d === "litterature" ? "Textes littéraires" : "Textes philosophiques"} · ${own.length}</div><div class="tx-list">${own.map(t => textRow(t, d)).join("")}</div>` : ""}
+          ${alt.length ? `<div class="hd-sub">${d === "litterature" ? "Textes philosophiques" : "Textes littéraires"}, à lire sous l'angle ${angleW} · ${alt.length}</div><div class="tx-list">${alt.map(t => textRow(t, d)).join("")}</div>` : ""}</section>
         <section class="hd-block"><h3>${d === "philosophie" ? "Philosophes et penseurs" : "Auteurs"} <span class="n">${authors.length}</span></h3><div class="chips">${authors.map(a => `<a class="chip" href="#/hlp/auteur/${a.id}">${esc(a.name)}</a>`).join("")}</div></section>
         <section class="hd-block"><h3>Une citation par texte</h3><div class="hd-quotes">${quotes.map(q => `<a class="hd-q" href="#/hlp/texte/${q.text.id}?tab=citations"><span>« ${esc(q.t)} »</span><small>${esc(q.who || q.text.a.short)}, ${esc(q.text.title)}</small></a>`).join("")}</div></section>
       </div>
@@ -235,8 +253,8 @@
     C.startIn("hlp-textes", { title, ids: ex, back: back || location.hash });
   }
   Recto.hlpTrainTexts = trainTexts;
-  function textRow(t) {
-    return `<a class="tx-row" href="#/hlp/texte/${t.id}" style="--tone:${tone(t.discipline)}"><span class="tx-y tabnum">${esc(String(t.yearN))}</span><span class="tx-m"><b>${esc(t.title)}</b><small>${esc(t.a.name)} · ${esc(t.work)}</small></span></a>`;
+  function textRow(t, angle) {
+    return `<a class="tx-row" href="#/hlp/texte/${t.id}${angle && angle !== t.discipline ? "?angle=" + angle : ""}" style="--tone:${tone(t.discipline)}"><span class="tx-y tabnum">${esc(String(t.yearN))}</span><span class="tx-m"><b>${esc(t.title)}</b><small>${esc(t.a.name)} · ${esc(t.work)}</small></span></a>`;
   }
 
   /* =========================================================
@@ -257,14 +275,14 @@
     let body = "";
     if (L.mode === "auteurs") body = `<div class="hl-grid">${authors.map(a => `<a class="au-card ${kept.includes(a.id) ? "kept" : ""}" href="#/hlp/auteur/${a.id}"><span class="au-ini">${esc(a.short.charAt(0))}</span><span class="au-m"><b>${esc(a.name)}</b><small>${esc(a.dates)} · ${esc(a.epoque)}</small><span class="au-t">${a.texts.map(t => `<i style="--tone:${tone(t.discipline)}">${esc(t.title)}</i>`).join("")}</span></span></a>`).join("") || emptyRes()}</div>`;
     else if (L.mode === "citations") body = `<div class="ci-list2">${cites.map(c => `<a class="ci2" href="#/hlp/texte/${c.text.id}?tab=citations" style="--tone:${tone(c.text.discipline)}"><span class="ci2-q">« ${esc(c.t)} »</span><span class="ci2-s">${esc(c.who)} · ${esc(c.text.title)}${c.where ? " · " + esc(c.where) : ""}</span><span class="ci2-m">${esc(c.sens)}</span></a>`).join("") || emptyRes()}</div>`;
-    else body = `<div class="hl-grid">${texts.map(t => `<a class="tx-card" href="#/hlp/texte/${t.id}" style="--tone:${tone(t.discipline)}"><span class="tx-k">${esc(t.disc.title)} · ch. ${t.ch.n}</span><b>${esc(t.title)}</b><span class="tx-a">${esc(t.a.name)}</span><span class="tx-w">${esc(t.work)} · ${esc(t.year)}</span><span class="tx-s">${esc(t.short)}</span><span class="tx-f"><span>${t.citations.length} citations</span></span></a>`).join("") || emptyRes()}</div>`;
+    else body = `<div class="hl-grid">${texts.map(t => `<a class="tx-card" href="#/hlp/texte/${t.id}" style="--tone:${tone(t.discipline)}"><span class="tx-k">${esc(t.nature)} · ch. ${t.ch.n}</span><b>${esc(t.title)}</b><span class="tx-a">${esc(t.a.name)}</span><span class="tx-w">${esc(t.work)} · ${esc(t.year)}</span><span class="tx-s">${esc(t.short)}</span><span class="tx-f"><span>${t.citations.length} citations</span></span></a>`).join("") || emptyRes()}</div>`;
     root.innerHTML = `
     <section class="view hlp-lib">
       <div class="hl-head">
         <div><div class="eyebrow hlp">Spécialité HLP</div><h1>Textes et auteurs</h1></div>
         <div class="hl-tools">
           <div class="segmented big" id="hlMode">${modes.map(([k, l, n]) => `<button data-m="${k}" class="${L.mode === k ? "on" : ""}">${l} <span class="n">${n}</span></button>`).join("")}</div>
-          <div class="hl-filters"><div class="segmented" id="hlDisc">${[["tout", "Tout"], ["litterature", "Littérature"], ["philosophie", "Philosophie"]].map(([k, l]) => `<button data-d="${k}" class="${L.disc === k ? "on" : ""}">${l}</button>`).join("")}</div>
+          <div class="hl-filters"><div class="segmented" id="hlDisc">${[["tout", "Tout"], ["litterature", "Littéraires"], ["philosophie", "Philosophiques"]].map(([k, l]) => `<button data-d="${k}" class="${L.disc === k ? "on" : ""}">${l}</button>`).join("")}</div>
             <input class="hl-q" id="hlQ" type="search" placeholder="Filtrer : auteur, idée, mot…" value="${esc(L.q || "")}" autocomplete="off" spellcheck="false" aria-label="Filtrer"></div>
         </div>
       </div>
@@ -288,12 +306,44 @@
   function linkList(list) {
     return `<ul class="tx-links">${list.map(l => { const o = H.T[l.to]; return o ? `<li><a href="#/hlp/texte/${o.id}" style="--tone:${tone(o.discipline)}"><b>${esc(label(o))}</b></a><span>${esc(l.t)}</span></li>` : ""; }).join("")}</ul>`;
   }
+  /* Sous un angle : la page du cours de cette discipline consacrée au texte, et les fiches qui le citent */
+  function angleLinks(t, angle) {
+    const out = [];
+    H.courses(angle).forEach(m => {
+      const bk = C.BOOKS[m.id];
+      if (!bk) return;
+      const page = (bk.course || []).find(p => p.id === t.id) || (bk.course || []).find(p => (p.ns || []).includes(t.id));
+      if (page) out.push(`<a class="btn ghost sm" href="#/${m.id}/cours?page=${encodeURIComponent(page.id)}">Cours de ${esc(H.disciplines[angle].title.toLowerCase())}</a>`);
+      Object.keys(bk.notions || {}).filter(n => bk.notions[n].link === "#/hlp/texte/" + t.id).slice(0, 2)
+        .forEach(n => out.push(`<button class="btn ghost sm" data-fiche="${esc(m.id)}|${esc(n)}">Fiche · ${esc(C.clip(bk.notions[n].title, 30))}</button>`));
+    });
+    return out.join("");
+  }
+  function bindAngleLinks(root, t, angle) {
+    const bind = el => $$("[data-fiche]", el).forEach(b => b.onclick = () => { const [bid, n] = b.dataset.fiche.split("|"); C.ficheIn(bid, n); });
+    bind(root);
+    /* Les cours de cet angle se chargent au besoin, puis les liens s'ajoutent */
+    const missing = H.courses(angle).filter(m => !C.BOOKS[m.id]);
+    let left = missing.length;
+    missing.forEach(m => C.loadBook(m.id, () => {
+      if (--left) return;
+      const box = $("#txAngleActs", root);
+      if (!box || !box.isConnected) return;
+      box.insertAdjacentHTML("beforeend", angleLinks(t, angle));
+      bind(box);
+    }));
+  }
   /* Une page, un écran : à gauche le texte en une phrase et l'entrée dans le mode guidé, à droite le détail en onglets */
   function textPage(root, prm) {
     const t = H.T[prm.id];
     if (!t) { location.replace("#/hlp/textes"); return; }
     if (C.live) C.live.page("hlp-textes", t.id);
     const want = TAB_ALIAS[prm.tab] || prm.tab, saved = TAB_ALIAS[ST.tab[t.id]] || ST.tab[t.id];
+    /* L'angle de lecture : littéraire ou philosophique, quelle que soit la nature du texte */
+    ST.angle = ST.angle || {};
+    if (prm.angle && DISCS.includes(prm.angle)) { ST.angle[t.id] = prm.angle; saveST(); }
+    const angle = DISCS.includes(ST.angle[t.id]) ? ST.angle[t.id] : t.discipline;
+    const AQ = angleQ(t, angle), aid = interpId(t, angle), angleW = angle === "litterature" ? "littéraire" : "philosophique";
     const tab = TABS.some(x => x[0] === want) ? want : TABS.some(x => x[0] === saved) ? saved : "essentiel";
     const i = H.texts.indexOf(t), prev = H.texts[i - 1], next = H.texts[i + 1];
     const IMP = Recto.impregner, r = IMP ? IMP.rec(t.id) : null, isDue = !!(IMP && IMP.due(t.id));
@@ -301,8 +351,8 @@
     const ul = a => a && a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
     const ol = a => a && a.length ? `<ol class="tx2-ol">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "";
     let panel = "";
-    if (tab === "essentiel") panel = `${sec("La question", `<p class="tx2-ask">${esc(t.problematique)}</p>`)}${sec("Les idées", ol(t.idees))}${t.piege ? `<p class="tx2-piege"><b>Piège</b>${esc(t.piege)}</p>` : ""}`;
-    else if (tab === "arguments") panel = `<div class="tx2-two">${sec(t.discipline === "litterature" ? "Procédés et arguments" : "Arguments", ul(t.arguments))}${sec("Exemples", ul(t.exemples))}</div>`;
+    if (tab === "essentiel") panel = `${sec("Question d'interprétation · lecture " + angleW, `<p class="tx2-ask">${esc(AQ.q)}</p><div class="tx2-aacts" id="txAngleActs"><a class="btn secondary sm" href="#/atelier/ecrire/${encodeURIComponent(aid)}">Plan détaillé</a>${angleLinks(t, angle)}</div>`)}${sec("Les idées", ol(t.idees))}${t.piege ? `<p class="tx2-piege"><b>Piège</b>${esc(t.piege)}</p>` : ""}`;
+    else if (tab === "arguments") panel = `<div class="tx2-two">${sec(angle === "litterature" ? "Procédés et arguments" : "Arguments", ul(t.arguments))}${sec("Exemples", ul(t.exemples))}</div>`;
     else if (tab === "citations") panel = `${IMP ? `<div class="tx2-cbar"><a class="btn secondary sm" href="#/hlp/citation/${t.id}">Retenir les citations</a></div>` : ""}<div class="tx2-cites">${t.citations.map((c, k) => `<figure class="tx2-c"><blockquote>« ${esc(c.t)} »</blockquote><figcaption>${esc(c.who || t.a.short)}${c.where ? " · " + esc(c.where) : ""}${IMP ? ` · <a href="#/hlp/citation/${t.id}?i=${k}">Retenir</a>` : ""}</figcaption><p>${esc(c.sens)}</p><p class="tx2-use"><b>Essai</b>${esc(c.usage)}</p></figure>`).join("")}</div>`;
     else if (tab === "essai") panel = `${(H.dossiers || []).filter(x => x.texts.includes(t.id)).map(x => `<a class="dos-link" href="#/hlp/dossier/${x.id}"><b>Dossier · ${esc(x.title)}</b><span>${esc(x.sub)}</span></a>`).join("")}${sec(t.ch.question, `<p>${esc(t.neutre)}</p>`)}
         <div class="tx2-two">${sec("Connaissances", ul(t.connaissances))}${sec("Arguments réutilisables", ul(t.dissertation))}</div>
@@ -324,11 +374,11 @@
       : isDue ? `<a class="btn primary lg" href="#/hlp/impregner/${t.id}?r=1">Rappel · 2 minutes</a><button class="btn secondary" id="txTrain">S'entraîner</button><span class="tx2-cap">Rappel prévu aujourd'hui · <a href="#/hlp/impregner/${t.id}">refaire la visite</a></span>`
       : `<button class="btn primary lg" id="txTrain">S'entraîner sur ce texte</button><a class="btn secondary" href="#/hlp/impregner/${t.id}">Refaire la visite</a><span class="tx2-cap">Prochain rappel : ${esc(fmtDay(r.next))}.</span>`;
     root.innerHTML = `
-    <section class="view tx2" style="--tone:${tone(t.discipline)}">
+    <section class="view tx2" style="--tone:${tone(angle)}">
       <div class="card tx2-hero">
         <div class="tx2-top"><a class="btn ghost sm" href="#/hlp/textes">${ICON.back} Textes et auteurs</a><span class="grow"></span>${prev ? `<a class="icon-btn" href="#/hlp/texte/${prev.id}" title="Texte précédent" aria-label="Texte précédent">${ICON.back}</a>` : ""}${next ? `<a class="icon-btn" href="#/hlp/texte/${next.id}" title="Texte suivant" aria-label="Texte suivant">${ICON.chev}</a>` : ""}</div>
         <div class="tx2-id">
-          <div class="eyebrow tx-eye">${esc(t.disc.title)} · Chapitre ${t.ch.n}</div>
+          <div class="tx2-eyerow"><div class="eyebrow tx-eye">${esc(t.nature)} · Chapitre ${t.ch.n}</div><div class="segmented tx2-angle" id="txAngle" title="Angle de lecture">${DISCS.map(k => `<button data-a="${k}" class="${k === angle ? "on" : ""}">${k === "litterature" ? "Lecture littéraire" : "Lecture philosophique"}</button>`).join("")}</div></div>
           <h1>${esc(t.title)}</h1>
           <p class="tx-ref"><a href="#/hlp/auteur/${t.a.id}">${esc(t.a.name)}</a> · <i>${esc(t.work)}</i>${t.ref ? ", " + esc(t.ref) : ""} · ${esc(t.year)}</p>
         </div>
@@ -343,6 +393,8 @@
     </section>`;
     $$("#txTabs button", root).forEach(b => b.onclick = () => { ST.tab[t.id] = b.dataset.t; saveST(); QUIET = true; C.keepScroll(); location.hash = "#/hlp/texte/" + t.id + "?tab=" + b.dataset.t; });
     const tr = $("#txTrain", root); if (tr) tr.onclick = () => trainText(t);
+    $$("#txAngle button", root).forEach(b => b.onclick = () => { ST.angle[t.id] = b.dataset.a; saveST(); QUIET = true; C.keepScroll(); C.rerender(); });
+    bindAngleLinks(root, t, angle);
     if (!QUIET) X.stagger($$(".tx2-id, .tx2-th, .tx2-cta, .tx2-fr", root), { y: 8, step: 50 });
     X.stagger($$(".tx2-panel > *", root), { y: 6, step: 35 });
   }
@@ -493,22 +545,21 @@
   /* Moteur sans interface (testé par tests/verifier.js) */
   function bacPool(H, books, sel) {
     const d = sel.disc, chs = sel.chs || [], picked = sel.texts || [];
-    const other = d === "litterature" ? /philosoph/i : /littéra/i;
-    const texts = H.texts.filter(t => t.discipline === d && chs.includes(t.chapter) && (!picked.length || picked.includes(t.id)));
+    const texts = H.texts.filter(t => chs.includes(t.chapter) && (!picked.length || picked.includes(t.id)));
     const interp = texts.map(t => {
-      const doc = ((t.manuel && t.manuel.bac) || []).find(b => /interpr/i.test(b.k) && !other.test(b.k));
-      return { kind: "interp", disc: d, id: "I-" + t.id, t: t.id, ch: t.chapter, q: doc ? doc.q : t.problematique, doc: !!doc };
+      const a = angleQ(t, d);
+      return { kind: "interp", disc: d, id: interpId(t, d), t: t.id, ch: t.chapter, q: a.q, doc: a.doc, nature: t.discipline };
     });
     const essai = [];
     H.courses(d).filter(m => chs.includes(m.chapter) && books[m.id]).forEach(m => books[m.id].exercises.filter(e => e.type === "build").forEach(e => {
-      const tx = (e.tx || []).filter(id => H.T[id] && H.T[id].discipline === d);
+      const tx = (e.tx || []).filter(id => H.T[id]);
       essai.push({ kind: "essai", disc: d, id: "A-" + m.id + "-" + e.id, b: m.id, e: e.id, ch: m.chapter, q: e.q, prob: e.prob || "", plan: e.plan || [], cit: e.cit || "",
         pieges: (e.els || []).filter(x => !x.ok && x.why).map(x => x.t + " : " + x.why), refs: (e.ns || []).map(n => [m.id, n]), tx,
         hit: picked.length ? tx.filter(id => picked.includes(id)).length : 0 });
     }));
     /* Les dossiers d'essai de la discipline (en littérature : « Hugo et la poésie ») */
     (H.dossiers || []).filter(D => D.discipline === d && chs.includes(D.chapter)).forEach(D => D.essais.forEach(e => {
-      const tx = e.tx.filter(id => H.T[id] && H.T[id].discipline === d);
+      const tx = e.tx.filter(id => H.T[id]);
       essai.push({ kind: "essai", disc: d, id: e.id, dossier: D.id, ch: D.chapter, q: e.q, prob: e.prob, plan: e.plan.slice(), cit: e.cit || "",
         pieges: (e.pieges || []).slice(), refs: [], tx, hit: picked.length ? tx.filter(id => picked.includes(id)).length : 0 });
     }));
@@ -565,10 +616,12 @@
 
   function bacPage(root, prm) {
     const S = bacST(), d = DISCS.includes(S.disc) ? S.disc : "philosophie", D = H.disciplines[d], od = OTHER(d);
-    const avail = H.active.filter(c => H.texts.some(t => t.chapter === c.id && t.discipline === d) || H.courses(d).some(m => m.chapter === c.id));
+    const avail = H.active.filter(c => H.texts.some(t => t.chapter === c.id) || H.courses(d).some(m => m.chapter === c.id));
     S.chs = S.chs.filter(id => avail.some(c => c.id === id));
-    const pool = H.texts.filter(t => t.discipline === d && S.chs.includes(t.chapter));
-    const poolO = H.texts.filter(t => t.discipline === od && S.chs.includes(t.chapter));
+    /* Tous les textes des chapitres choisis, lisibles sous les deux angles : ceux de la nature de la discipline d'abord */
+    const byNature = k => (a, b) => (a.discipline !== k) - (b.discipline !== k);
+    const pool = H.texts.filter(t => S.chs.includes(t.chapter)).sort(byNature(d));
+    const poolO = H.texts.filter(t => S.chs.includes(t.chapter)).sort(byNature(od));
     /* Une sélection par discipline : passer de l'une à l'autre ne l'efface plus */
     S.textsBy = S.textsBy || {};
     if (!S.textsBy[d]) S.textsBy[d] = (S.texts || []).slice();
@@ -605,7 +658,7 @@
           <div class="bac-sec">Auteurs <span class="muted">facultatif</span></div>
           <div class="chips bac-chips">${auChips(pool, S.texts, "au") || `<span class="muted small">Aucun chapitre choisi.</span>`}</div>
           <div class="bac-sec">Textes <span class="muted">facultatif</span> <button class="btn ghost sm" id="hbAllTx">Tous</button></div>
-          <div class="chips bac-chips">${pool.map(t => `<button class="chip ${S.texts.includes(t.id) ? "on" : ""}" data-t="${t.id}">${esc(t.a.short)} · ${esc(C.clip(t.title, 34))}</button>`).join("") || `<span class="muted small">Aucun chapitre choisi.</span>`}</div>
+          <div class="chips bac-chips">${pool.map(t => `<button class="chip ${S.texts.includes(t.id) ? "on" : ""} ${t.discipline === d ? "" : "alt"}" data-t="${t.id}" title="${esc(t.nature)}">${esc(t.a.short)} · ${esc(C.clip(t.title, 34))}</button>`).join("") || `<span class="muted small">Aucun chapitre choisi.</span>`}</div>
           ${tab === "epreuve" ? `<div class="bac-sec">Exercice</div>
           <div class="bac-fmts">${Object.keys(HFMT).map(k => `<button class="bac-f ${k === fmt ? "on" : ""} ${k === "epreuve" ? "wide" : ""}" data-f="${k}"><b>${esc(fmtName(k, d))}</b><small>${esc(fmtSub(k, d))}</small></button>`).join("")}</div>
           ${fmt === "epreuve" && poolO.length ? `<div class="bac-sec">Essai de ${esc(H.disciplines[od].title.toLowerCase())} · auteurs <button class="btn ghost sm" id="hbAllO">Tous</button></div>
