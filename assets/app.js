@@ -4,7 +4,7 @@
   /* =========================================================
      Bibliothèque (livres et leçons) et chargement à la demande
      ========================================================= */
-  const V = "19"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
+  const V = "20"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
   const LIB = ((window.RECTO_LIBRARY && window.RECTO_LIBRARY.items) || []).map(m => Object.assign({ type: "livre" }, m));
   /* Deux espaces : la philosophie du tronc commun (par défaut) et la spécialité HLP (space: "hlp") */
   const inTC = m => !!m && (!m.space || m.space === "tc");
@@ -1776,24 +1776,26 @@
     const last = lastByEx();
     const ex = B.exam || {};
     const L = !!B.course;
+    /* Un cours de spécialité sans sujets de dissertation : on s'applique dans l'atelier « Plan détaillé » */
+    const toAtelier = L && !builds.length && B.meta.space === "hlp";
     root.innerHTML = `
     <section class="view reflexion">
       <div class="refl-head">
         ${L
-          ? `<div><div class="eyebrow accent">Appliquer le cours</div><h1 style="margin-top:6px">Sujets de dissertation</h1>
+          ? `<div><div class="eyebrow accent">Appliquer le cours</div><h1 style="margin-top:6px">${toAtelier ? "Plans détaillés" : "Sujets de dissertation"}</h1>
         ${ex.format ? "<p>Épreuve : " + esc(ex.format) + ".</p>" : ""}</div>
-        <div class="refl-acts"><button class="btn secondary" id="method">La méthode</button>${texts.length ? `<button class="btn secondary" id="texts">Textes à expliquer · ${texts.length}</button>` : ""}<button class="btn primary" id="sim">Simulation · 3 sujets</button></div>`
+        <div class="refl-acts"><button class="btn secondary" id="method">La méthode</button>${texts.length ? `<button class="btn secondary" id="texts">Textes à expliquer · ${texts.length}</button>` : ""}${toAtelier ? `<a class="btn primary" href="#/atelier">Ouvrir l'atelier</a>` : `<button class="btn primary" id="sim">Simulation · 3 sujets</button>`}</div>`
           : `<div><div class="eyebrow accent">Format de l'épreuve</div><h1 style="margin-top:6px">Questions de réflexion</h1>
         ${ex.format ? "<p>Épreuve : " + esc(ex.format) + (ex.perQuestion ? ", soit " + esc(ex.perQuestion) : "") + ".</p>" : ""}</div>
         <div class="refl-acts"><button class="btn secondary" id="undone">Questions jamais faites</button><button class="btn primary" id="sim">Simulation · 4 questions</button></div>`}
       </div>
-      <div class="refl-grid">${B.kit ? (() => { const qs = kitQuotes(), nd = qs.filter(q => kitState(q).due <= Date.now()).length; return `<button class="q-card kit" id="kitCard"><div class="top"><span class="r">Kit</span><span class="score-badge ${nd ? "" : "good"}">${nd ? nd + " à revoir" : "À jour"}</span></div><span class="t">Citations clés · ${qs.length}</span></button>`; })() : ""}${builds.map(e => {
+      <div class="refl-grid">${toAtelier ? [["#/atelier", "Atelier", "Victor Hugo : essais et interprétations, avec corrigé"], ["#/atelier/jeux/monter", "Jeu", "Monter un plan : cartes et intrus"], ["#/atelier/jeux/sprint", "Sprint", "Problématique, titres, une sous-partie : chronométré"], ["#/atelier/preparer", "La veille", "Un planning de 30 min à 3 h"]].map(([h, r, t]) => `<a class="q-card" href="${h}"><div class="top"><span class="r">${r}</span></div><span class="t">${t}</span></a>`).join("") : ""}${B.kit ? (() => { const qs = kitQuotes(), nd = qs.filter(q => kitState(q).due <= Date.now()).length; return `<button class="q-card kit" id="kitCard"><div class="top"><span class="r">Kit</span><span class="score-badge ${nd ? "" : "good"}">${nd ? nd + " à revoir" : "À jour"}</span></div><span class="t">Citations clés · ${qs.length}</span></button>`; })() : ""}${builds.map(e => {
         const l = last[e.id], st = l ? status(l.r) : "new";
         return `<button class="q-card" data-id="${e.id}"><div class="top"><span class="r">${e.part ? PARTS[e.part].roman : esc(ctxLabel())}</span><span class="score-badge ${l ? st : ""}">${l ? Math.round(l.r * 100) + " %" : "À faire"}</span></div><span class="t">${esc(e.q)}</span></button>`;
       }).join("")}</div>
     </section>`;
     $$(".q-card").forEach(c => c.onclick = () => startSession({ title: L ? "Sujet de dissertation" : "Question de réflexion", ids: [c.dataset.id], from: "reflexion" }));
-    $("#sim").onclick = () => startSession({ title: "Simulation d'épreuve", ids: pickBuild(L ? 3 : 4), from: "reflexion" });
+    const sim = $("#sim"); if (sim) sim.onclick = () => startSession({ title: "Simulation d'épreuve", ids: pickBuild(L ? 3 : 4), from: "reflexion" });
     const un = $("#undone"); if (un) un.onclick = () => {
       const ids = builds.filter(e => !last[e.id]).map(e => e.id);
       if (!ids.length) return toast("Toutes les questions sont faites.");

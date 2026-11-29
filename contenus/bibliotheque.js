@@ -63,6 +63,19 @@ window.RECTO_LIBRARY = {
       level: "Terminale",
       tagline: "Axe 1 · La recherche de soi : s'éduquer, l'histoire de l'éducation, l'éducation des femmes.",
       tone: "#5856d6"
+    },
+    {
+      id: "hlp-ch1-litterature",
+      type: "lecon",
+      space: "hlp",
+      discipline: "litterature",
+      chapter: "ch1",
+      file: "contenus/lecons/hlp-ch1-litterature.js",
+      title: "Éducation, transmission et émancipation",
+      subject: "HLP",
+      level: "Terminale",
+      tagline: "L'éducation est-elle neutre ? Dix textes, de Rabelais à Arendt.",
+      tone: "#a3366f"
     }
   ]
 };

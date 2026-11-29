@@ -279,3 +279,7 @@ a.at-entry:hover { text-decoration: none; background: color-mix(in srgb, var(--t
   .hlp-home .hh-bac .hh-lock { width: 2.25rem; height: 2.25rem; }
   .hlp-home .hh-bac > div > span { font-size: 0.75rem; line-height: 1.35; }
 }
+
+/* Cartes de la vue « Appliquer » qui mènent à l'atelier */
+a.q-card { color: var(--text); }
+a.q-card:hover { text-decoration: none; }

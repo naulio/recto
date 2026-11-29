@@ -16,7 +16,7 @@ win.BOOKS = {};
 const ctx = vm.createContext(win);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 ["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/livres/discours-de-la-methode.js",
-  "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/bac/tronc-commun.js", "assets/bac.js", "assets/hlp.js"].forEach(load);
+  "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/lecons/hlp-ch1-litterature.js", "contenus/bac/tronc-commun.js", "assets/bac.js", "assets/hlp.js"].forEach(load);
 const LIB = win.RECTO_LIBRARY.items, H0 = win.RECTO_HLP, BANK = win.RECTO_BAC_TC, BOOKS = win.BOOKS;
 const Engine = win.Recto.bacEngine, HD = win.Recto.hlpData;
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -67,7 +67,7 @@ const byDisc = d => H0.texts.filter(t => t.discipline === d).length;
 ok(byDisc("litterature") > 0 && byDisc("philosophie") > 0, `textes classés dans les deux disciplines (${byDisc("litterature")} / ${byDisc("philosophie")})`);
 ok(H0.courses.litterature.length === 0 && H0.courses.philosophie.length === 0, "aucun cours de spécialité inventé dans les données des textes");
 const HLPC = LIB.filter(m => m.space === "hlp" && m.type === "lecon");
-ok(HLPC.length === 1 && HLPC[0].id === "hlp-ch1-education", "un seul cours de spécialité (philosophie, chapitre 1)");
+ok(HLPC.length === 2 && HLPC.some(m => m.id === "hlp-ch1-education" && m.discipline === "philosophie") && HLPC.some(m => m.id === "hlp-ch1-litterature" && m.discipline === "litterature"), "deux cours de spécialité au chapitre 1 : philosophie et littérature");
 H0.authors.forEach(a => ok(H0.texts.some(t => t.author === a.id), `${a.id} : l'auteur a au moins un texte`));
 H0.authors.forEach(a => ok(a.presentation && a.idees && a.idees.length, `${a.id} : fiche auteur complète`));
 console.log(`  ${H0.texts.length} textes · ${H0.authors.length} auteurs · ${H0.texts.reduce((n, t) => n + t.citations.length, 0)} citations`);
@@ -138,15 +138,16 @@ ok(all.diss.length === 3, "toutes les notions : tirage complet");
 console.log(`  ${draws} tirages vérifiés sur ${subsets.length} sélections possibles`);
 
 /* ------------------------------------------------------------------ */
-section("6. Cours HLP : Éducation, émancipation et transmission");
-const CB = BOOKS["hlp-ch1-education"], CM = LIB.find(m => m.id === "hlp-ch1-education");
+section("6. Cours HLP : philosophie et littérature, chapitre 1");
+const CB = BOOKS["hlp-ch1-education"];
+HLPC.forEach(CM => { const CB = BOOKS[CM.id];
 ok(CB, "cours HLP chargé");
-ok(CM.space === "hlp" && CM.discipline === "philosophie" && CM.chapter === "ch1", "cours rangé en spécialité, philosophie, chapitre 1");
+ok(CM.space === "hlp" && ["philosophie", "litterature"].includes(CM.discipline) && CM.chapter === "ch1", CM.id + " : cours rangé en spécialité, chapitre 1");
 ok(!LIB.filter(m => !m.space || m.space === "tc").some(m => m.id === CM.id), "le cours HLP n'apparaît pas dans le tronc commun");
 ok(BANK.map && !BANK.map[CM.id], "le cours HLP ne nourrit pas le bac blanc du tronc commun");
 const CN = CB.notions, pages = CB.course;
 ok(CB.parts.every((p, i) => p.n === i), "parties numérotées dans l'ordre");
-ok(CB.parts.every(p => pages.some(x => x.part === p.n)), "chaque partie du cours (introduction, I à VIII) a ses pages");
+ok(CB.parts.every(p => pages.some(x => x.part === p.n)), CM.id + " : chaque partie du cours a ses pages");
 pages.forEach(p => {
   ok(!("src" in p), `${p.id} : aucune référence de travail (src)`);
   ok((p.side || []).length <= 2, `${p.id} : deux encadrés au plus`);
@@ -180,9 +181,10 @@ CB.exercises.forEach(e => {
   }
 });
 Object.keys(CN).forEach(n => ok(CB.exercises.filter(e => nOf(e).includes(n)).length >= 4, `fiche ${n} : au moins 4 exercices`));
-CB.kit.quotes.forEach(q => ok(CN[q.n] && q.usages.length >= 3, `kit : ${q.id} relié à une fiche`));
-ok(CB.kit.bridges.length === CB.kit.quotes.length - 1, "kit : un pont entre chaque citation");
-console.log(`  ${pages.length} pages · ${Object.keys(CN).length} fiches · ${CB.exercises.length} exercices · ${CB.exercises.filter(e => e.type === "build").length} sujets d'essai`);
+if (CB.kit) CB.kit.quotes.forEach(q => ok(CN[q.n] && q.usages.length >= 3, `kit : ${q.id} relié à une fiche`));
+if (CB.kit) ok(CB.kit.bridges.length === CB.kit.quotes.length - 1, "kit : un pont entre chaque citation");
+console.log(`  ${CM.id} : ${pages.length} pages · ${Object.keys(CN).length} fiches · ${CB.exercises.length} exercices · ${CB.exercises.filter(e => e.type === "build").length} sujets d'essai`);
+});
 
 /* ------------------------------------------------------------------ */
 section("7. Bac blanc HLP : discipline, chapitres et textes respectés");
