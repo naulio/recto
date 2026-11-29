@@ -4,7 +4,7 @@
   /* =========================================================
      Bibliothèque (livres et leçons) et chargement à la demande
      ========================================================= */
-  const V = "18"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
+  const V = "19"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
   const LIB = ((window.RECTO_LIBRARY && window.RECTO_LIBRARY.items) || []).map(m => Object.assign({ type: "livre" }, m));
   /* Deux espaces : la philosophie du tronc commun (par défaut) et la spécialité HLP (space: "hlp") */
   const inTC = m => !!m && (!m.space || m.space === "tc");
@@ -452,7 +452,7 @@
      ========================================================= */
   const BOOK_VIEWS = ["cours", "plan", "carte", "train", "reflexion", "citations", "bilan", "lecture", "player"];
   /* Vues hors contenu : accueil (tronc commun ou HLP), bibliothèque, bac blanc, espace HLP */
-  const SPACE_VIEWS = ["home", "library", "tcbac", "hlp"];
+  const SPACE_VIEWS = ["home", "library", "tcbac", "hlp", "atelier"];
   const SPACE_NAV = {};   /* onglets propres à un espace (fournis par les modules) */
   const isCorpus = () => !!(B && B.meta.type === "corpus");
   const defView = () => isCorpus() ? "train" : B && B.course ? "cours" : "plan";
@@ -469,6 +469,7 @@
     if (!seg.length) return { view: "home", q };
     if (seg[0] === "tronc-commun") return seg[1] === "bac-blanc" ? { view: "tcbac", q } : { view: "home", q: Object.assign({}, q, { type: "tc" }) };
     if (seg[0] === "hlp") return { view: "hlp", q: Object.assign({}, q, { sub: seg[1] || "accueil", id: seg[2] || null }) };
+    if (seg[0] === "atelier") return { view: "atelier", q: Object.assign({}, q, { sub: seg[1] || "ecrire", id: seg[2] ? decodeURIComponent(seg[2]) : null }) };
     if (seg[0] === "bibliotheque" || seg[0] === "livres") return { view: "library", q };
     return { book: seg[0], view: seg[1] || null, q };
   }
@@ -477,6 +478,7 @@
     if (view === "home") return "#/";
     if (view === "tcbac") return "#/tronc-commun/bac-blanc" + qsOf(params);
     if (view === "hlp") { const p = Object.assign({}, params), sub = p.sub || "accueil", id = p.id; delete p.sub; delete p.id; return "#/hlp" + (sub !== "accueil" || id ? "/" + sub : "") + (id ? "/" + encodeURIComponent(id) : "") + qsOf(p); }
+    if (view === "atelier") { const p = Object.assign({}, params), sub = p.sub || "ecrire", id = p.id; delete p.sub; delete p.id; return "#/atelier" + (sub !== "ecrire" || id ? "/" + sub : "") + (id ? "/" + encodeURIComponent(id) : "") + qsOf(p); }
     if (view === "library") return "#/bibliotheque" + (params && params.type ? "?type=" + params.type : "");
     return "#/" + B.id + "/" + view + qsOf(params);
   }
@@ -554,13 +556,14 @@
     const spaceNav = !inBook && SPACE_NAV[VIEW] ? SPACE_NAV[VIEW](PARAMS || {}) : null;
     document.body.classList.toggle("in-item", !!(inBook || spaceNav));
     const hlpItem = inBook && B.meta.space === "hlp";
-    document.body.dataset.space = hlpItem || VIEW === "hlp" || (VIEW === "home" && store.get(HOME_TYPE) === "hlp") ? "hlp" : "tc";
+    document.body.dataset.space = hlpItem || VIEW === "hlp" || VIEW === "atelier" || (VIEW === "home" && store.get(HOME_TYPE) === "hlp") ? "hlp" : "tc";
     const hlpDisc = hlpItem && B.meta.discipline ? { litterature: "Littérature", philosophie: "Philosophie" }[B.meta.discipline] : "";
     /* Retour au bac blanc : barre « ‹ Bac blanc » gérée par assets/bac.js (oubliée en revenant à l'accueil) */
     if (VIEW === "home") { try { sessionStorage.removeItem("recto.back"); } catch (e) { /* stockage indisponible */ } }
     $("#crumb").innerHTML = (inBook ? crumbLink(hlpItem ? (hlpDisc ? "#/hlp/" + B.meta.discipline : "#/hlp") : "#/tronc-commun", hlpItem ? (hlpDisc ? "HLP · " + hlpDisc : "HLP") : "Tronc commun") + crumbLink("#/" + B.id, B.meta.title)
       : ["library", "tcbac"].includes(VIEW) ? crumbLink("#/tronc-commun", "Philosophie · Tronc commun")
-      : VIEW === "hlp" ? crumbLink("#/hlp", "Spécialité HLP") : "");
+      : VIEW === "hlp" ? crumbLink("#/hlp", "Spécialité HLP")
+      : VIEW === "atelier" ? crumbLink("#/hlp", "Spécialité HLP") + crumbLink("#/atelier", "Plan détaillé") : "");
     $("#nav").hidden = !inBook && !spaceNav;
     if (inBook) {
       $("#nav").innerHTML = navItems().map(([v, l, s]) => `<button data-view="${v}"><span class="l">${esc(l)}</span><span class="s">${esc(s)}</span></button>`).join("");
@@ -665,7 +668,7 @@
       <div class="card hero">
         ${typeSel("hlp")}
         <h1 class="hero-t">Apprendre.<br><span class="hl">Appliquer.</span></h1>
-        <div class="hero-cta">${course ? `<button class="btn primary xl" id="start">${started ? "Reprendre" : "Apprendre"} · ${esc(course.title)}</button>` : ""}<a class="btn secondary xl" href="#/hlp/bac">Bac blanc</a></div>
+        <div class="hero-cta">${course ? `<button class="btn primary xl" id="start">${started ? "Reprendre" : "Apprendre"} · ${esc(course.title)}</button>` : ""}<a class="btn secondary xl" href="#/atelier">Plan détaillé</a><a class="btn secondary xl" href="#/hlp/bac">Bac blanc</a></div>
         ${prog}
         ${facts ? `<div class="hero-facts">${daysHTML()}${facts}</div>` : ""}
       </div>
@@ -1818,7 +1821,8 @@
           <li><b>Suivre le mouvement</b><span>Découper le texte en étapes, les nommer.</span></li>
           <li><b>Expliquer</b><span>Les mots clés et les exemples, un par un, puis l'enjeu.</span></li>
         </ol></div>
-      </div>`, "method");
+      </div>
+`, "method");
   }
 
   /* =========================================================

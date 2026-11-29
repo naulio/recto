@@ -116,11 +116,20 @@ Exemple complet : `contenus/lecons/hlp-ch1-education.js`. Ce qu'un cours HLP peu
 - Sur un sujet `build` : `tx: ["id-du-texte", …]`, les textes étudiés de la même discipline à mobiliser (fiches de `contenus/hlp/hlp.js`). L'épreuve complète du bac blanc choisit un essai qui prolonge le texte tiré.
 - Sur une fiche : `link: "#/hlp/texte/id"` et `linkLabel: "Texte étudié : …"`, un bouton vers la fiche du texte.
 
-## 5. Nouvelle version
+## 5. Atelier « Plan détaillé »
+
+`contenus/atelier/plans.js` : la méthode, les ensembles de sujets et leurs plans modèles. L'atelier s'ouvre sur l'ensemble `defaut`.
+
+- Tout texte ajouté à `contenus/hlp/hlp.js` devient automatiquement un sujet d'interprétation (« Autres textes ») ; tout sujet d'essai d'un cours HLP aussi (« Essais philo »). Un corrigé du bac blanc sert de plan modèle.
+- Un plan modèle propre à l'atelier : `modeles: { "I-<texte>": { mots, modele: { intro, parties, conclusion } } }`, ou une entrée de `interpretations` (avec `cartes` et `faux` pour le jeu).
+- Pour une autre classe : un ensemble dans `ensembles` (dossier d'essai et textes), mis en `defaut` si besoin.
+- Vérifier avec `node tests/atelier.js` (citations mot pour mot, ton impersonnel, structure).
+
+## 6. Nouvelle version
 
 Après une modification, change le numéro de version `V` dans `assets/app.js`, `sw.js` et les `?v=` de `index.html` : les navigateurs et l'app installée prendront la nouvelle version. Un nouveau fichier doit aussi être ajouté à la liste `CORE` de `sw.js`. Puis lance `node tests/verifier.js`.
 
-## 6. Corrigés et méthode du bac blanc
+## 7. Corrigés et méthode du bac blanc
 
 - `contenus/bac/methode.js` : les étapes minutées (elles doivent faire le temps annoncé), la structure de chaque exercice, ce qui compte, le jour J.
 - `contenus/bac/corriges-*.js` : un corrigé par sujet, clé = identifiant du sujet (`L-<leçon>-build-N`, `S-<id>`, `E-<id>`, `A-<cours>-build-N`, `I-<texte>`), avec `intro`, `parties` (`titre`, `args` [`idee`, `ref`], `transition`) et `conclusion` ; pour une explication, chaque partie reprend le `from` du mouvement.

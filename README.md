@@ -30,6 +30,7 @@ Les textes à expliquer (Descartes, Bergson, Baudelaire) viennent de Wikisource,
 - **Cours de philosophie, chapitre 1** : *Éducation, émancipation et transmission* : 32 pages, 35 fiches, 191 exercices, 10 sujets d'essai. Dates et attributions vérifiées dans des sources fiables ; ce qui ne peut pas l'être n'est pas affiché.
 - **S'entraîner sur les textes** : les fiches deviennent des exercices.
 - **S'imprégner du texte** : une visite guidée sans plan visible (auteur et époque, thèse, fil, schéma, citation), différente à chaque fois, puis des rappels espacés. **Retenir les citations** : effacement, initiales, mot intrus, dictée, à voix haute. **Les 3 du jour** : un texte et deux citations, chaque jour.
+- **Atelier · Plan détaillé** (`#/atelier`) : s'ouvre sur Victor Hugo (5 essais, 4 interprétations avec plan modèle) ; au choix, les autres textes étudiés, les essais de philosophie ou une question donnée en classe. Feuille guidée (mots du sujet, problématique, introduction, parties, sous-parties, transitions, conclusion) ou rédaction complète, chrono, contrôle automatique de la forme et des citations (mot pour mot), corrigé à côté, auto-évaluation sur 20, copies enregistrées. Deux jeux à rejouer : « Monter le plan » (cartes et intrus) et « Sprint » (problématique, titres, une sous-partie, avec une contrainte). La méthode en 12 pages, et « La veille » : un planning de 30 min à 3 h, chronométré.
 - **Bac blanc HLP** : corrigés et épreuve en philosophie (10 essais, 9 interprétations) ; la littérature s'ouvrira avec son cours.
 
 ## Ce qu'elle contient
@@ -47,4 +48,4 @@ Sur ordinateur, chaque écran tient sans défiler. Progression enregistrée dans
 
 Ajouter une leçon, un livre, un cours, un texte ou des sujets : [contenus/MODELE.md](contenus/MODELE.md).
 
-Vérifications : `node tests/verifier.js` (données, classement, tirages, méthode, corrigés). Corrigés seuls : `node tests/corriges.js`. Tout ce que le cours dit d'un sujet : `node tests/sujet.js <id>`.
+Vérifications : `node tests/verifier.js` (données, classement, tirages, méthode, corrigés). Atelier : `node tests/atelier.js`. Corrigés seuls : `node tests/corriges.js`. Tout ce que le cours dit d'un sujet : `node tests/sujet.js <id>`.
