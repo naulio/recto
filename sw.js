@@ -32,6 +32,7 @@ const CORE = [
   "contenus/bac/corriges-hlp-essais.js?v=" + V,
   "contenus/bac/corriges-hlp-interpretations.js?v=" + V,
   "contenus/bac/corriges-hlp-essais-litterature.js?v=" + V,
+  "contenus/bac/corriges-hlp-interpretations-litterature.js?v=" + V,
   "assets/icons/apple-touch-icon.png",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png"

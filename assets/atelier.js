@@ -88,6 +88,9 @@
   function catalog(P, H, K, books, pool) {
     const S = {}, sets = [];
     const add = s => { S[s.id] = s; return s; };
+    const chs = H.active.map(c => c.id);
+    const POOL = ["litterature", "philosophie"].map(disc => pool(H, books, { disc, chs, texts: [] }));
+    const allInterp = [].concat(...POOL.map(p => p.interp));
     P.ensembles.forEach(e => {
       const dos = H.DOS[e.dossier], list = [];
       (dos ? dos.essais : []).forEach(es => {
@@ -95,12 +98,14 @@
         list.push(add({ id: es.id, set: e.id, kind: "essai", q: es.q, prob: es.prob, plan: es.plan, modele: K[es.id], mots: x.mots, pieges: x.pieges, cartes: x.cartes, faux: x.faux, textes: es.tx || e.textes, conseils: es.pieges }));
       });
       P.interpretations.filter(i => i.ensemble === e.id).forEach(i => list.push(add({ id: i.id, set: e.id, kind: "interp", q: i.q, prob: i.prob, modele: i.modele, mots: i.mots, pieges: i.pieges, cartes: i.cartes, faux: i.faux, textes: [i.texte] })));
+      /* Les questions du bac blanc sur ces textes, quand elles ont un corrigé */
+      allInterp.filter(x => e.textes.includes(x.t) && K[x.id]).forEach(x => list.push(add({ id: x.id, set: e.id, kind: "interp", q: x.q, modele: K[x.id], textes: [x.t] })));
       sets.push({ id: e.id, label: e.label, list });
     });
     const covered = new Set([].concat(...P.ensembles.map(e => e.textes)));
     const interp = [], essais = [];
-    ["litterature", "philosophie"].forEach(disc => {
-      const p = pool(H, books, { disc, chs: H.active.map(c => c.id), texts: [] });
+    ["litterature", "philosophie"].forEach((disc, n) => {
+      const p = POOL[n];
       p.interp.filter(x => !covered.has(x.t)).forEach(x => {
         const t = H.T[x.t];
         interp.push(add({ id: x.id, set: "textes", kind: "interp", q: x.q, modele: K[x.id] || ((P.modeles || {})[x.id] || {}).modele, mots: ((P.modeles || {})[x.id] || {}).mots, textes: [x.t], group: t.a.short + " · " + t.title }));
@@ -169,7 +174,7 @@
   let D = null, QUIET = false;
   const rerender = () => { QUIET = true; C.keepScroll(); C.rerender(); };
   const goto = h => { if (location.hash === h) C.rerender(); else location.hash = h; };
-  const FILES = ["contenus/atelier/plans.js", "contenus/bac/methode.js", "contenus/bac/corriges-hlp-essais.js", "contenus/bac/corriges-hlp-interpretations.js", "contenus/bac/corriges-hlp-essais-litterature.js"];
+  const FILES = ["contenus/atelier/plans.js", "contenus/bac/methode.js", "contenus/bac/corriges-hlp-essais.js", "contenus/bac/corriges-hlp-interpretations.js", "contenus/bac/corriges-hlp-essais-litterature.js", "contenus/bac/corriges-hlp-interpretations-litterature.js"];
 
   function ensure(cb) {
     if (D) return cb();

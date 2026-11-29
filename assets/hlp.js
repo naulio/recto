@@ -543,7 +543,7 @@
   const UI = () => Recto.bacUI;
   const SELF = [["ok", "Acquis"], ["mid", "En partie"], ["ko", "À retravailler"]];
   const BTABS = [["plan", "Plan"], ["fiches", "Fiches"], ["methode", "Méthode"], ["corriges", "Corrigés"], ["epreuve", "Épreuve"]];
-  const BFILES = ["contenus/bac/methode.js", "contenus/bac/corriges-hlp-essais.js", "contenus/bac/corriges-hlp-interpretations.js", "contenus/bac/corriges-hlp-essais-litterature.js"];
+  const BFILES = ["contenus/bac/methode.js", "contenus/bac/corriges-hlp-essais.js", "contenus/bac/corriges-hlp-interpretations.js", "contenus/bac/corriges-hlp-essais-litterature.js", "contenus/bac/corriges-hlp-interpretations-litterature.js"];
   let JUMP = false;
   const bacST = () => { const S = ST.bac; S.drafts = S.drafts || {}; S.done = S.done || {}; S.recent = S.recent || []; return S; };
   const doneBadge = s => { const r = bacST().done[s.id]; return r ? `<span class="bac-done ${r.r}">${esc((SELF.find(x => x[0] === r.r) || [])[1] || "")}</span>` : ""; };
