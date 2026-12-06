@@ -9,7 +9,7 @@ const win = { BOOKS: {} }; win.window = win; win.Recto = { add(id, d) { win.BOOK
 vm.createContext(win);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), win, { filename: f });
 const SOURCES = ["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/lecons/la-science.js", "contenus/livres/discours-de-la-methode.js",
-  "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/bac/tronc-commun.js"];
+  "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/lecons/hlp-ch2-sensibilite.js", "contenus/bac/tronc-commun.js"];
 SOURCES.concat(["assets/bac.js", "assets/hlp.js"]).forEach(load);
 const norm = s => String(s).replace(/[’‘]/g, "'").replace(/\s+/g, " ").toLowerCase();
 const corpus = norm(SOURCES.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n").replace(/\\"/g, "\""));
@@ -17,12 +17,12 @@ const corpus = norm(SOURCES.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")
 /* Les sujets attendus */
 const TC = win.Recto.bacEngine.build(win.RECTO_BAC_TC, win.BOOKS).filter(s => s.kind !== "quest");
 const H = win.Recto.hlpData.prepare(win.RECTO_HLP, win.RECTO_LIBRARY.items);
-const HP = win.Recto.hlpData.bacPool(H, win.BOOKS, { disc: "philosophie", chs: ["ch1"], texts: [] });
+const HP = win.Recto.hlpData.bacPool(H, win.BOOKS, { disc: "philosophie", chs: ["ch1", "sensibilite"], texts: [] });
 const SUBJ = {};
 TC.forEach(s => { SUBJ[s.id] = s; });
 HP.essai.concat(HP.interp).forEach(s => { SUBJ[s.id] = s; });
 /* Littérature : les sujets d'essai des dossiers et les interprétations des textes */
-const HL = win.Recto.hlpData.bacPool(H, win.BOOKS, { disc: "litterature", chs: ["ch1"], texts: [] });
+const HL = win.Recto.hlpData.bacPool(H, win.BOOKS, { disc: "litterature", chs: ["ch1", "sensibilite"], texts: [] });
 HL.essai.concat(HL.interp).forEach(s => { SUBJ[s.id] = s; });
 
 const files = process.argv.slice(2).length ? process.argv.slice(2)

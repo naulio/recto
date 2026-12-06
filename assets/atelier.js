@@ -174,7 +174,7 @@
   let D = null, QUIET = false;
   const rerender = () => { QUIET = true; C.keepScroll(); C.rerender(); };
   const goto = h => { if (location.hash === h) C.rerender(); else location.hash = h; };
-  const FILES = ["contenus/atelier/plans.js", "contenus/bac/methode.js", "contenus/bac/corriges-hlp-essais.js", "contenus/bac/corriges-hlp-interpretations.js", "contenus/bac/corriges-hlp-essais-litterature.js", "contenus/bac/corriges-hlp-interpretations-litterature.js"];
+  const FILES = ["contenus/atelier/plans.js", "contenus/bac/methode.js", "contenus/bac/corriges-hlp-essais.js", "contenus/bac/corriges-hlp-sensibilite.js", "contenus/bac/corriges-hlp-interpretations.js", "contenus/bac/corriges-hlp-essais-litterature.js", "contenus/bac/corriges-hlp-interpretations-litterature.js"];
 
   function ensure(cb) {
     if (D) return cb();

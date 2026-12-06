@@ -28,6 +28,7 @@ Les textes à expliquer (Descartes, Bergson, Baudelaire) viennent de Wikisource,
 
 - **Pas de cloisonnement** : chaque texte garde sa nature (littéraire ou philosophique) mais se lit sous les deux angles. Il apparaît en Littérature et en Philosophie ; sur sa fiche, « Lecture littéraire / Lecture philosophique » change la question d'interprétation, les liens vers le cours de la discipline et le plan détaillé. Au bac blanc, tous les textes sont proposés quelle que soit la discipline ; une question propre à un angle (celle du manuel) devient un sujet à part.
 - **Textes et auteurs** : les 18 textes du chapitre 1 (*Éducation, transmission et émancipation*) en fiches (thèse, arguments, citations exactes, rapprochements, oppositions), une fiche par auteur, toutes les citations. Dates, œuvres et références sont vérifiées dans des sources fiables.
+- **Cours de philosophie, chapitre 2** : *Les expressions de la sensibilité* (le goût et le jugement de goût, la catharsis, le paysage du bucolique au sublime, le paysage urbain) : 24 pages, 24 fiches, 197 exercices, 10 sujets d'essai corrigés.
 - **Cours de littérature, chapitre 1** : *Éducation, transmission et émancipation* (l'éducation est-elle neutre ?) : 29 pages (dix textes de Rabelais à Arendt, leurs mouvements, leurs procédés, six comparaisons), 10 fiches, 314 exercices.
 - **Cours de philosophie, chapitre 1** : *Éducation, émancipation et transmission* : 32 pages, 35 fiches, 191 exercices, 10 sujets d'essai. Dates et attributions vérifiées dans des sources fiables ; ce qui ne peut pas l'être n'est pas affiché.
 - **S'entraîner sur les textes** : les fiches deviennent des exercices.
@@ -37,7 +38,7 @@ Les textes à expliquer (Descartes, Bergson, Baudelaire) viennent de Wikisource,
 
 ## Ce qu'elle contient
 
-- **Leçons** : *Le langage* et *L'art*, fidèles au cours de la classe.
+- **Leçons** : *Le langage*, *L'art* et *La science* (raison et expérience, rationalisme, empirisme, Kant, le fait scientifique), fidèles au cours de la classe.
 - **Livre** : *Discours de la méthode* (Descartes, 1637).
 - **Cours** : une idée par page, définitions, citations, exemples, « À retenir » ; repères de lecture en couleur, lecture rapide.
 - **Recherche** : touche `/`, filtres Leçon, Fiches, Exos, Entraînement.

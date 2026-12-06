@@ -1,7 +1,7 @@
 /* Recto · service worker : l'app reste utilisable hors ligne.
    Réseau d'abord (toujours la dernière version quand on est connecté), cache en secours.
    À chaque nouvelle version : changer V ici, dans index.html et dans assets/app.js. */
-const V = "22";
+const V = "23";
 const CACHE = "recto-v" + V;
 const CORE = [
   "./",
@@ -34,6 +34,7 @@ const CORE = [
   "contenus/bac/corriges-science.js?v=" + V,
   "contenus/bac/corriges-explications.js?v=" + V,
   "contenus/bac/corriges-hlp-essais.js?v=" + V,
+  "contenus/bac/corriges-hlp-sensibilite.js?v=" + V,
   "contenus/bac/corriges-hlp-interpretations.js?v=" + V,
   "contenus/bac/corriges-hlp-essais-litterature.js?v=" + V,
   "contenus/bac/corriges-hlp-interpretations-litterature.js?v=" + V,
