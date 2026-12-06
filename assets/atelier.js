@@ -205,6 +205,17 @@
   const randomSubject = (not, filter) => { let l = curSet().list.filter(filter || (() => true)); if (!l.length) l = D.sets[0].list.filter(filter || (() => true)); const o = l.filter(s => s.id !== not); return shuffle(o.length ? o : l)[0]; };
   const fmtT = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
+  /* Séance « La veille » en cours : elle s'affiche dans la pastille du haut de page, sur tout le site */
+  const VEILLE = "#/atelier/preparer";
+  const veilleActive = () => { const r = ST.prep.run; return !!(r && r.blocks && r.blocks[r.idx]); };
+  function veillePill() {
+    const r = ST.prep.run, m = C.pill.get();
+    if (!veilleActive()) { if (m && m.book === "atelier" && m.href === VEILLE) C.pill.clear("atelier"); return; }
+    if (m && m.href === VEILLE && m.idx === r.idx && m.blockStart === r.at) return;
+    C.pill.set({ book: "atelier", view: "atelier", href: VEILLE, title: "La veille", idx: r.idx, blockStart: r.at, startedAt: r.t0 || r.at,
+      blocks: r.blocks.map(b => ({ t: BLK[b.k][0], min: b.min })) });
+  }
+
   C.SPACE_NAV.atelier = prm => [["ecrire", "Écrire", "Écrire"], ["jeux", "Jeux", "Jeux"], ["methode", "Méthode", "Méthode"], ["preparer", "La veille", "La veille"]]
     .map(([k, l, s]) => ({ href: k === "ecrire" ? "#/atelier" : "#/atelier/" + k, l, s, on: (prm.sub || "ecrire") === k }));
 
@@ -213,6 +224,7 @@
     const want = location.hash;
     ensure(() => {
       if (location.hash !== want) return;
+      veillePill();
       const sub = prm.sub || "ecrire";
       if (sub === "jeux") prm.id === "monter" ? monter(root, prm) : prm.id === "sprint" ? sprint(root, prm) : jeux(root);
       else if (sub === "methode") methode(root, prm);
@@ -384,13 +396,38 @@
     $$("#atHelpTabs button", root).forEach(b => b.onclick = () => { helpTab = b.dataset.h; $$("#atHelpTabs button", root).forEach(x => x.classList.toggle("on", x === b)); paintHelp(); });
     paintHelp();
 
-    /* Chrono : démarre à la première frappe, s'arrête sur Pause ou en quittant la page */
-    let timer = 0, tick = 0;
-    const paintClock = () => { $("#atClock", root).textContent = $("#atClock2", root).textContent = fmtT(d.secs); const bar = $("#atBar", root); bar.style.width = Math.min(100, d.secs / target * 100) + "%"; bar.classList.toggle("over", d.secs > target); };
-    const stop = () => { clearInterval(timer); timer = 0; const b = $("#atPause", root); if (b) b.textContent = d.secs ? "Reprendre" : "Démarrer"; save(); };
-    const start = () => { if (timer) return; timer = setInterval(() => { if (document.hidden) return; d.secs++; paintClock(); if (++tick % 10 === 0) save(); }, 1000); $("#atPause", root).textContent = "Pause"; };
-    paintClock(); $("#atPause", root).textContent = d.secs ? "Reprendre" : "Démarrer";
-    $("#atPause", root).onclick = () => timer ? stop() : start();
+    /* Chrono : démarre à la première frappe et suit l'horloge ; il continue si l'on va lire un texte (comme à l'épreuve),
+       seuls Pause et Terminer l'arrêtent. Il s'affiche dans la pastille du haut de page, sauf pendant une séance « La veille ». */
+    const elapsed = () => d.secs + (d.t0 ? (Date.now() - d.t0) / 1000 : 0);
+    const href = "#/atelier/ecrire/" + encodeURIComponent(s.id) + (mode === "redac" ? "?m=redac" : "");
+    const pillOn = () => {
+      if (veilleActive()) return;
+      const m = C.pill.get();
+      if (m && m.book !== "atelier" && Date.now() - (m.blockStart || 0) < 432e5) return;
+      const st = Date.now() - elapsed() * 1000;
+      C.pill.set({ book: "atelier", view: "atelier", href, title: "Atelier", idx: 0, blockStart: st, startedAt: st,
+        blocks: [{ t: (mode === "redac" ? "Rédaction" : "Plan détaillé") + " · " + clip(s.q, 38), min: target / 60 }] });
+    };
+    const pillOff = () => { const m = C.pill.get(); if (m && m.book === "atelier" && m.href === href) C.pill.clear("atelier"); };
+    let timer = 0;
+    const paintClock = () => {
+      const e = elapsed(), c1 = $("#atClock", root);
+      if (!c1) return;
+      c1.textContent = $("#atClock2", root).textContent = fmtT(e);
+      const bar = $("#atBar", root); bar.style.width = Math.min(100, e / target * 100) + "%"; bar.classList.toggle("over", e > target);
+    };
+    const btnTxt = () => { const b = $("#atPause", root); if (b) b.textContent = d.t0 ? "Pause" : elapsed() ? "Reprendre" : "Démarrer"; };
+    const tickOn = () => { if (!timer) timer = setInterval(paintClock, 1000); btnTxt(); };
+    const stop = () => { if (d.t0) { d.secs = elapsed(); d.t0 = null; } clearInterval(timer); timer = 0; pillOff(); btnTxt(); save(); };
+    const start = () => {
+      if (d.t0) return;
+      /* Une seule copie chronométrée à la fois */
+      Object.keys(ST.drafts).forEach(k => { const o = ST.drafts[k]; if (k !== key && o && o.t0) { o.secs += (Date.now() - o.t0) / 1000; o.t0 = null; } });
+      d.t0 = Date.now(); save(); pillOn(); tickOn();
+    };
+    paintClock();
+    if (d.t0) { tickOn(); pillOn(); } else btnTxt();
+    $("#atPause", root).onclick = () => d.t0 ? stop() : start();
     C.onClean(() => { clearInterval(timer); save(); });
 
     const grow = t => { if (t.closest(".at-libre")) return; t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
@@ -729,10 +766,10 @@
         const bl = schedule(P.min);
         $("#prList", root).innerHTML = bl.map(b => `<li class="${b.k}"><span class="tabnum">${b.min} min</span><div><b>${esc(BLK[b.k][0])}</b><small>${esc(BLK[b.k][1])}</small></div></li>`).join("") + `<li class="sum"><span class="tabnum">${UI().fmtMin(P.min)}</span><div><b>Au total</b></div></li>`;
       };
-      $("#prStart", root).onclick = () => { P.run = { blocks: schedule(P.min), idx: 0, at: Date.now() }; save(); rerender(); };
+      $("#prStart", root).onclick = () => { const now = Date.now(); P.run = { blocks: schedule(P.min), idx: 0, at: now, t0: now }; save(); veillePill(); rerender(); };
       return;
     }
-    const stopBtn = $("#prStop", root); if (stopBtn) stopBtn.onclick = () => { P.run = null; save(); rerender(); };
+    const stopBtn = $("#prStop", root); if (stopBtn) stopBtn.onclick = () => { P.run = null; save(); veillePill(); rerender(); };
     if (!cur) return;
     const end = run.at + cur.min * 60000;
     const paint = () => {
@@ -745,7 +782,7 @@
     paint();
     const timer = setInterval(paint, 1000);
     C.onClean(() => clearInterval(timer));
-    $("#prNext", root).onclick = () => { run.idx++; run.at = Date.now(); save(); if (run.idx >= run.blocks.length) X.confetti(); rerender(); };
+    $("#prNext", root).onclick = () => { run.idx++; run.at = Date.now(); save(); veillePill(); if (run.idx >= run.blocks.length) X.confetti(); rerender(); };
     const o = $("#prOpen", root); if (o) o.onclick = () => goto(BLK[cur.k][2]());
   }
 })();

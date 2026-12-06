@@ -4,7 +4,7 @@
   /* =========================================================
      Bibliothèque (livres et leçons) et chargement à la demande
      ========================================================= */
-  const V = "21"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
+  const V = "22"; /* version des fichiers (cache) : à changer avec index.html et sw.js */
   const LIB = ((window.RECTO_LIBRARY && window.RECTO_LIBRARY.items) || []).map(m => Object.assign({ type: "livre" }, m));
   /* Deux espaces : la philosophie du tronc commun (par défaut) et la spécialité HLP (space: "hlp") */
   const inTC = m => !!m && (!m.space || m.space === "tc");
@@ -1058,7 +1058,8 @@
   function pillData() {
     const m = store.get(K_PRUN);
     if (!m || !Array.isArray(m.blocks) || !m.blocks[m.idx]) return null;
-    const here = !!(B && B.id === m.book && !SPACE_VIEWS.includes(VIEW));
+    /* Une séance d'un module (atelier…) déclare sa vue (m.view) et son lien de retour (m.href) */
+    const here = m.href ? VIEW === m.view : !!(B && B.id === m.book && !SPACE_VIEWS.includes(VIEW));
     /* Hors du contenu, seulement une séance récente */
     if (!here && Date.now() - m.blockStart > 432e5) return null;
     /* Une séance de bac blanc en cours a la priorité hors de ce contenu (barre « ‹ Bac blanc ») */
@@ -1074,7 +1075,7 @@
     if (slot.dataset.k !== d.k || !$("#pill", slot)) {
       slot.dataset.k = d.k;
       slot.innerHTML = `<button class="pill" id="pill"><span class="pill-dot"></span><span class="pill-txt">${d.here ? "" : esc(d.m.title) + " · "}${esc(d.cur.t)}</span><span class="pill-live" hidden></span><span class="pill-time"></span><span class="pill-left"></span><i class="pill-prog"></i></button>`;
-      $("#pill").onclick = () => { if (d.here) go("plan"); else location.hash = "#/" + d.m.book + "/plan"; };
+      $("#pill").onclick = () => { if (d.m.href) location.hash = d.m.href; else if (d.here) go("plan"); else location.hash = "#/" + d.m.book + "/plan"; };
     }
     tickPill(d);
   }
@@ -1087,7 +1088,7 @@
     const lv = $(".pill-live", p);
     lv.hidden = !d.lv;
     if (d.lv) { lv.textContent = liveTxt(d.lv); lv.className = "pill-live " + d.lv.st; }
-    p.title = (d.here ? "Voir le plan" : "Voir le plan · " + d.m.title) + (d.lv ? " · " + liveLong(d.lv) : "");
+    p.title = (d.m.href ? "Ouvrir · " + d.m.title : d.here ? "Voir le plan" : "Voir le plan · " + d.m.title) + (d.lv ? " · " + liveLong(d.lv) : "");
   }
   setInterval(() => {
     const d = pillData(), slot = $("#pillSlot");
@@ -3492,6 +3493,12 @@
     G: () => G, noQ, keepScroll, LIB, TCLIB, BOOKS, KIND, VIEWS, SPACE_NAV,
     /* Suivi en direct des chronos */
     live: LIVE, liveHTML, liveTxt, liveLong,
+    /* La pastille du haut de page, pour une séance minutée d'un module : { book, view, href, title, idx, blockStart, startedAt, blocks: [{ t, min }] } */
+    pill: {
+      get: () => store.get(K_PRUN),
+      set: m => { store.set(K_PRUN, m); renderPill(); },
+      clear: book => { const m = store.get(K_PRUN); if (m && (!book || m.book === book)) { try { localStorage.removeItem(K_PRUN); } catch (e) { /* stockage indisponible */ } } renderPill(); }
+    },
     view: () => VIEW, params: () => PARAMS, hash: (v, p) => hashFor(v, p),
     go: (v, p) => { const h = hashFor(v, p); if (location.hash === h) route(); else location.hash = h; },
     rerender: () => render(), onClean: f => CLEAN.push(f),
