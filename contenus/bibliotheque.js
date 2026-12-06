@@ -76,6 +76,19 @@ window.RECTO_LIBRARY = {
       level: "Terminale",
       tagline: "L'éducation est-elle neutre ? Dix textes, de Rabelais à Arendt.",
       tone: "#a3366f"
+    },
+    {
+      id: "hlp-ch2-sensibilite",
+      type: "lecon",
+      space: "hlp",
+      discipline: "philosophie",
+      chapter: "sensibilite",
+      file: "contenus/lecons/hlp-ch2-sensibilite.js",
+      title: "Les expressions de la sensibilité",
+      subject: "HLP",
+      level: "Terminale",
+      tagline: "Axe 1 · La recherche de soi : le goût, la catharsis, le paysage du bucolique au sublime, la ville.",
+      tone: "#8e5bd6"
     }
   ]
 };

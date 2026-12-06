@@ -25,6 +25,7 @@ const CORE = [
   "contenus/hlp/hlp.js?v=" + V,
   "contenus/lecons/hlp-ch1-education.js?v=" + V,
   "contenus/lecons/hlp-ch1-litterature.js?v=" + V,
+  "contenus/lecons/hlp-ch2-sensibilite.js?v=" + V,
   "contenus/bac/methode.js?v=" + V,
   "contenus/bac/corriges-langage.js?v=" + V,
   "contenus/bac/corriges-art.js?v=" + V,

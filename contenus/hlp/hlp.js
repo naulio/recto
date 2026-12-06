@@ -43,7 +43,15 @@ window.RECTO_HLP = {
         "Durkheim, L'Évolution pédagogique en France (publ. 1938)", "Beauvoir, Le Deuxième Sexe (1949)", "Arendt, La Crise de la culture (1961)",
         "Freinet, Œuvres pédagogiques [extraits] (1994)"
       ] },
-    { id: "sensibilite", objet: "recherche-de-soi", title: "Les expressions de la sensibilité", planned: true },
+    { id: "sensibilite", n: 2, objet: "recherche-de-soi", title: "Les expressions de la sensibilité", question: "Le goût n'est-il qu'une affaire de sentiment ?",
+      periode: "Deuxième chapitre",
+      presentation: [
+        "Le goût paraît d'abord un simple sentiment : un objet plaît par une subtile sympathie (Hume). Mais le goût est collectif, il se partage et il dépend de la culture ; la formule « chacun ses goûts » ne clôt donc pas la discussion.",
+        "Apprécier une œuvre, c'est faire l'expérience d'un accord entre l'affect et l'intellect. Pour Kant, le jugement de goût est réfléchissant : faute de concept, il produit sa propre universalité et vise un principe de satisfaction pour tous.",
+        "La sensibilité artistique se forme. L'artiste contemple, saisit l'essentiel et épure la réalité (la catharsis d'Aristote) ; la fréquentation des œuvres affine la sensibilité, car il faut apprendre à voir.",
+        "Le paysage illustre ce que l'art fait percevoir : une découpe symbolique du réel. Des espaces bucoliques de Virgile et de Poussin, on passe au paysage romantique et au sublime (Burke, Kant), où la nature dépasse l'humain et devient ambivalente, fantastique, réflexive.",
+        "Le paysage renvoie alors l'humain à sa souffrance (Emma Bovary, Baudelaire, Scheler, Montaigne). Avec l'exode rural, la révolution industrielle et les travaux d'Haussmann, la ville devient un paysage artificiel qui inspire poètes, peintres et romanciers (Baudelaire, le flâneur, Balzac, Zola)."
+      ] },
     { id: "metamorphoses", objet: "recherche-de-soi", title: "Les métamorphoses du moi", planned: true },
     { id: "creation", objet: "humanite", title: "Création, continuités et ruptures", planned: true },
     { id: "histoire-violence", objet: "humanite", title: "Histoire et violence", planned: true },

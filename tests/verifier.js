@@ -16,7 +16,7 @@ win.BOOKS = {};
 const ctx = vm.createContext(win);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 ["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/livres/discours-de-la-methode.js",
-  "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/lecons/hlp-ch1-litterature.js", "contenus/bac/tronc-commun.js", "assets/bac.js", "assets/hlp.js"].forEach(load);
+  "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/lecons/hlp-ch1-litterature.js", "contenus/lecons/hlp-ch2-sensibilite.js", "contenus/bac/tronc-commun.js", "assets/bac.js", "assets/hlp.js"].forEach(load);
 const LIB = win.RECTO_LIBRARY.items, H0 = win.RECTO_HLP, BANK = win.RECTO_BAC_TC, BOOKS = win.BOOKS;
 const Engine = win.Recto.bacEngine, HD = win.Recto.hlpData;
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -67,7 +67,7 @@ const byDisc = d => H0.texts.filter(t => t.discipline === d).length;
 ok(byDisc("litterature") > 0 && byDisc("philosophie") > 0, `textes classés dans les deux disciplines (${byDisc("litterature")} / ${byDisc("philosophie")})`);
 ok(H0.courses.litterature.length === 0 && H0.courses.philosophie.length === 0, "aucun cours de spécialité inventé dans les données des textes");
 const HLPC = LIB.filter(m => m.space === "hlp" && m.type === "lecon");
-ok(HLPC.length === 2 && HLPC.some(m => m.id === "hlp-ch1-education" && m.discipline === "philosophie") && HLPC.some(m => m.id === "hlp-ch1-litterature" && m.discipline === "litterature"), "deux cours de spécialité au chapitre 1 : philosophie et littérature");
+ok(HLPC.length === 3 && HLPC.some(m => m.id === "hlp-ch1-education" && m.discipline === "philosophie" && m.chapter === "ch1") && HLPC.some(m => m.id === "hlp-ch1-litterature" && m.discipline === "litterature" && m.chapter === "ch1") && HLPC.some(m => m.id === "hlp-ch2-sensibilite" && m.discipline === "philosophie" && m.chapter === "sensibilite"), "trois cours de spécialité : philosophie et littérature au chapitre 1, philosophie au chapitre 2");
 H0.authors.forEach(a => ok(H0.texts.some(t => t.author === a.id), `${a.id} : l'auteur a au moins un texte`));
 H0.authors.forEach(a => ok(a.presentation && a.idees && a.idees.length, `${a.id} : fiche auteur complète`));
 console.log(`  ${H0.texts.length} textes · ${H0.authors.length} auteurs · ${H0.texts.reduce((n, t) => n + t.citations.length, 0)} citations`);
@@ -138,11 +138,11 @@ ok(all.diss.length === 3, "toutes les notions : tirage complet");
 console.log(`  ${draws} tirages vérifiés sur ${subsets.length} sélections possibles`);
 
 /* ------------------------------------------------------------------ */
-section("6. Cours HLP : philosophie et littérature, chapitre 1");
+section("6. Cours HLP : philosophie et littérature, chapitres 1 et 2");
 const CB = BOOKS["hlp-ch1-education"];
 HLPC.forEach(CM => { const CB = BOOKS[CM.id];
 ok(CB, "cours HLP chargé");
-ok(CM.space === "hlp" && ["philosophie", "litterature"].includes(CM.discipline) && CM.chapter === "ch1", CM.id + " : cours rangé en spécialité, chapitre 1");
+ok(CM.space === "hlp" && ["philosophie", "litterature"].includes(CM.discipline) && H0.chapters.some(c => c.id === CM.chapter && !c.planned), CM.id + " : cours rangé en spécialité, dans un chapitre ouvert");
 ok(!LIB.filter(m => !m.space || m.space === "tc").some(m => m.id === CM.id), "le cours HLP n'apparaît pas dans le tronc commun");
 ok(BANK.map && !BANK.map[CM.id], "le cours HLP ne nourrit pas le bac blanc du tronc commun");
 const CN = CB.notions, pages = CB.course;
@@ -177,7 +177,9 @@ CB.exercises.forEach(e => {
   if (e.type === "part") ok(CB.parts[e.a] && e.a > 0, `${e.id} : partie valide`);
   if (e.type === "build") {
     ok(e.q && e.prob && e.plan.length >= 3 && e.els.some(x => !x.ok), `${e.id} : sujet d'essai complet`);
-    ok(e.tx && e.tx.length && e.tx.every(id => HT[id] && HT[id].discipline === CM.discipline), `${e.id} : textes à mobiliser existants et de la même discipline`);
+    /* « tx » est facultatif quand le chapitre n'a aucun texte étudié (chapitre 2) ; sinon il est exigé */
+    if (H0.texts.some(t => t.chapter === CM.chapter)) ok(e.tx && e.tx.length && e.tx.every(id => HT[id] && HT[id].discipline === CM.discipline), `${e.id} : textes à mobiliser existants et de la même discipline`);
+    else ok(!e.tx || e.tx.every(id => HT[id] && HT[id].discipline === CM.discipline), `${e.id} : chapitre sans texte étudié, « tx » absent ou valide`);
   }
 });
 Object.keys(CN).forEach(n => ok(CB.exercises.filter(e => nOf(e).includes(n)).length >= 4, `fiche ${n} : au moins 4 exercices`));
