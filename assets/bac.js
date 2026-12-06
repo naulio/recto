@@ -408,7 +408,7 @@
   let BANK = null, SUBJ = null, LOADING = false, QUIET = false, JUMP = false;
   const refresh = () => { QUIET = true; C.rerender(); };
   const WAITERS = [];
-  const FILES = ["contenus/bac/methode.js", "contenus/bac/corriges-langage.js", "contenus/bac/corriges-art.js", "contenus/bac/corriges-raison.js", "contenus/bac/corriges-explications.js"];
+  const FILES = ["contenus/bac/methode.js", "contenus/bac/corriges-langage.js", "contenus/bac/corriges-art.js", "contenus/bac/corriges-raison.js", "contenus/bac/corriges-science.js", "contenus/bac/corriges-explications.js"];
   const TABS = [["plan", "Plan"], ["fiches", "Fiches"], ["methode", "Méthode"], ["corriges", "Corrigés"], ["epreuve", "Épreuve"]];
   const HOME = "#/tronc-commun/bac-blanc";
 

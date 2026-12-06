@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 const win = { BOOKS: {} }; win.window = win; win.Recto = { add(id, d) { win.BOOKS[id] = d; } };
 vm.createContext(win);
-["contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/livres/discours-de-la-methode.js", "contenus/lecons/hlp-ch1-education.js"]
+["contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/lecons/la-science.js", "contenus/livres/discours-de-la-methode.js", "contenus/lecons/hlp-ch1-education.js"]
   .forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), win, { filename: f }));
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(win.BOOKS);
 const words = s => String(s).trim().split(/\s+/).length;

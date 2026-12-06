@@ -15,7 +15,7 @@ win.Recto = { add(id, d) { win.BOOKS[id] = d; } };
 win.BOOKS = {};
 const ctx = vm.createContext(win);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
-["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/livres/discours-de-la-methode.js",
+["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/lecons/la-science.js", "contenus/livres/discours-de-la-methode.js",
   "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/lecons/hlp-ch1-litterature.js", "contenus/lecons/hlp-ch2-sensibilite.js", "contenus/bac/tronc-commun.js", "assets/bac.js", "assets/hlp.js"].forEach(load);
 const LIB = win.RECTO_LIBRARY.items, H0 = win.RECTO_HLP, BANK = win.RECTO_BAC_TC, BOOKS = win.BOOKS;
 const Engine = win.Recto.bacEngine, HD = win.Recto.hlpData;
@@ -23,14 +23,14 @@ const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "
 
 /* ------------------------------------------------------------------ */
 section("1. Tronc commun : contenus existants conservés");
-const expect = { "le-langage": [182, 29], "l-art": [209, 36], "discours-de-la-methode": [180, 24] };
+const expect = { "le-langage": [182, 29], "l-art": [209, 36], "la-science": [183, 25], "discours-de-la-methode": [180, 24] };
 Object.keys(expect).forEach(id => {
   ok(BOOKS[id], "contenu chargé : " + id);
   if (!BOOKS[id]) return;
   ok(BOOKS[id].exercises.length === expect[id][0], `${id} : ${BOOKS[id].exercises.length} exercices (attendu ${expect[id][0]})`);
   ok(Object.keys(BOOKS[id].notions).length === expect[id][1], `${id} : ${Object.keys(BOOKS[id].notions).length} fiches (attendu ${expect[id][1]})`);
 });
-ok(LIB.filter(m => !m.space || m.space === "tc").length === 3, "la bibliothèque du tronc commun compte toujours 2 leçons et 1 livre");
+ok(LIB.filter(m => !m.space || m.space === "tc").length === 4, "la bibliothèque du tronc commun compte 3 leçons et 1 livre");
 ok(LIB.filter(m => m.space === "hlp").every(m => m.type !== "lecon" || (m.discipline && m.chapter)), "toute leçon HLP déclare sa discipline et son chapitre");
 
 /* ------------------------------------------------------------------ */
@@ -160,7 +160,7 @@ const META = /à vérifier|à confirmer|vérifier la source|le cours (insiste|ci
 const shown = JSON.stringify([CB.course, CB.notions, CB.exercises, CB.kit, CB.overview, CB.tips, CB.plan]);
 ok(!META.test(shown), "cours HLP : aucune mention de vérification ni de prise de notes (" + ((shown.match(META) || [""])[0]) + ")");
 const META_TC = new RegExp(META.source.replace("|illisible|peu lisible", ""), "i");
-["le-langage", "l-art", "discours-de-la-methode"].forEach(id => { const b = BOOKS[id], t = JSON.stringify([b.course, b.notions, b.exercises, b.kit, b.overview, b.tips]); ok(!META_TC.test(t), id + " : aucune mention de vérification ni de prise de notes (" + ((t.match(META_TC) || [""])[0]) + ")"); });
+["le-langage", "l-art", "la-science", "discours-de-la-methode"].forEach(id => { const b = BOOKS[id], t = JSON.stringify([b.course, b.notions, b.exercises, b.kit, b.overview, b.tips]); ok(!META_TC.test(t), id + " : aucune mention de vérification ni de prise de notes (" + ((t.match(META_TC) || [""])[0]) + ")"); });
 const HSHOWN = JSON.stringify(win.RECTO_HLP.texts.map(t => [t.title, t.work, t.ref, t.year, t.complement, t.manuel, t.idees, t.arguments, t.exemples, t.connaissances, t.citations]));
 ok(!/à vérifier|à confirmer|sur la feuille|titre de travail|photo/i.test(HSHOWN), "textes HLP : rien d'affiché ne parle de vérification ni de photo (" + ((HSHOWN.match(/à vérifier|à confirmer|sur la feuille|titre de travail|photo/i) || [""])[0]) + ")");
 Object.keys(CN).forEach(n => ok(pages.some(p => (p.ns || []).includes(n)), `fiche ${n} : reliée à une page du cours`));

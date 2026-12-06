@@ -1,8 +1,8 @@
 /* Recto · Bac blanc de philosophie (tronc commun).
 
-   Les notions viennent des contenus déjà présents : les leçons « Le langage » et « L'art », et le livre
+   Les notions viennent des contenus déjà présents : les leçons « Le langage », « L'art » et « La science », et le livre
    « Discours de la méthode » (Descartes). Le moteur (assets/bac.js) assemble :
-   - les sujets de dissertation des deux leçons, repris tels quels (problématique, plan, citation, pièges) ;
+   - les sujets de dissertation des trois leçons, repris tels quels (problématique, plan, citation, pièges) ;
    - les sujets ci-dessous (« subjects »), écrits à partir des fiches des trois contenus, dont les sujets croisant deux notions ;
    - les textes à expliquer ci-dessous (« texts ») : extraits d'auteurs étudiés, domaine public, orthographe modernisée ;
    - des questions de réflexion tirées des cartes mémoire et des questions sur le livre.
@@ -16,9 +16,11 @@ window.RECTO_BAC_TC = {
       blurb: "Communiquer, penser, agir : ce que les mots font à la pensée." },
     { id: "art", title: "L'art", src: [{ b: "l-art", label: "Cours complet" }],
       blurb: "Créer, juger, représenter : l'œuvre, le goût et la réalité." },
-    { id: "raison", title: "La raison", src: [{ b: "discours-de-la-methode", label: "Livre, parties I à III et V" }],
+    { id: "science", title: "La science", src: [{ b: "la-science", label: "Cours complet" }],
+      blurb: "Théorie et expérience : raison, sens et expérimentation." },
+    { id: "raison", title: "La raison", src: [{ b: "discours-de-la-methode", label: "Livre, parties I à III et V" }, { b: "la-science", label: "Cours complet" }],
       blurb: "Le bon sens, la méthode, l'homme et la machine." },
-    { id: "verite", title: "La vérité", src: [{ b: "discours-de-la-methode", label: "Livre, parties II et IV" }],
+    { id: "verite", title: "La vérité", src: [{ b: "discours-de-la-methode", label: "Livre, parties II et IV" }, { b: "la-science", label: "Cours complet" }],
       blurb: "Le doute, l'évidence, la première certitude." },
     { id: "conscience", title: "La conscience", src: [{ b: "discours-de-la-methode", label: "Livre, partie IV" }],
       blurb: "Je pense, donc je suis : l'âme, chose qui pense." },
@@ -31,6 +33,11 @@ window.RECTO_BAC_TC = {
   map: {
     "le-langage": { def: ["langage"], over: { faber: ["langage", "technique"], loquens: ["langage", "technique"], "instrument-universel": ["langage", "raison"], "dialogue-ame": ["langage", "conscience"] } },
     "l-art": { def: ["art"], over: { technique: ["art", "technique"], bride: ["art", "technique"], liberal: ["art", "technique"] } },
+    "la-science": { def: ["science"], over: {
+      inneisme: ["science", "raison"], occasion: ["science", "raison"], platon: ["science", "raison"], cire: ["science", "raison"],
+      "descartes-maintient": ["science", "raison"], criticisme: ["science", "raison"], "synth-apriori": ["science", "raison"],
+      "exp-rationnelle": ["science", "raison"], "rationalisme-scientifique": ["science", "raison"],
+      doute: ["science", "verite"], "perception-interpretation": ["science", "verite"], "kant-sens": ["science", "verite"], invalider: ["science", "verite"] } },
     "discours-de-la-methode": { def: [], over: {
       "bon-sens": ["raison"], etudes: ["raison"], monde: ["raison"], architecte: ["raison"], reforme: ["raison"],
       regles: ["raison", "verite"], maths: ["raison", "verite"], "morale-provision": ["raison"], maxime2: ["raison"], maxime3: ["raison"],
@@ -40,7 +47,9 @@ window.RECTO_BAC_TC = {
 
   /* Sujets de dissertation des leçons qui croisent deux notions */
   buildNotions: {
-    "La technique est-elle un obstacle à la liberté de l'artiste ?": ["art", "technique"]
+    "La technique est-elle un obstacle à la liberté de l'artiste ?": ["art", "technique"],
+    "La raison suffit-elle pour connaître ?": ["science", "raison"],
+    "Les sens nous trompent-ils ?": ["science", "verite"]
   },
 
   /* ---------------- Sujets de dissertation (en plus de ceux des leçons) ---------------- */
@@ -275,6 +284,20 @@ window.RECTO_BAC_TC = {
       refs: [["discours-de-la-methode", "maitres"], ["discours-de-la-methode", "experiences"], ["le-langage", "faber"]],
       questions: ["Qu'oppose Descartes à la philosophie « spéculative » des écoles ?", "Pourquoi prendre modèle sur les métiers des artisans ?", "Que change le petit mot « comme » dans « comme maîtres et possesseurs » ?"],
       piege: "La santé, et non la domination, est présentée comme le but principal." },
+    { id: "e-kant-experience", ns: ["science"], author: "Kant", src: "Kant, Critique de la raison pure, introduction (trad. J. Barni)", book: ["la-science", 1],
+      text: "Il n'est pas douteux que toutes nos connaissances ne commencent avec l'expérience ; car par quoi la faculté de connaître serait-elle appelée à s'exercer, si elle ne l'était point par des objets qui frappent nos sens et qui, d'un côté, produisent d'eux-mêmes des représentations, et, de l'autre, excitent notre activité intellectuelle à les comparer, à les unir ou à les séparer, et à mettre ainsi en œuvre la matière brute des impressions sensibles pour en former cette connaissance des objets qui s'appelle l'expérience ? Aucune connaissance ne précède donc en nous, dans le temps, l'expérience, et toutes commencent avec elle. Mais, si toutes nos connaissances commencent avec l'expérience, il n'en résulte pas qu'elles dérivent toutes de l'expérience. En effet, il se pourrait bien que notre connaissance expérimentale elle-même fût un assemblage composé de ce que nous recevons par des impressions, et de ce que notre propre faculté de connaître tirerait d'elle-même (à l'occasion de ces impressions sensibles), quoique nous ne fussions capables de distinguer cette addition d'avec la matière première que quand un long exercice nous aurait appris à y appliquer notre attention et à les séparer l'une de l'autre.",
+      notes: ["Représentations : ce que l'esprit se donne à penser, images ou idées.", "Faculté intellectuelle : l'entendement, la raison qui juge.", "Dériver : tirer son origine de."],
+      these: "Toute connaissance commence avec l'expérience, car il faut des objets qui frappent les sens pour que la faculté de connaître s'exerce ; mais commencer avec l'expérience ne prouve pas que tout dérive d'elle : la raison y ajoute sa part.",
+      probleme: "Si toute connaissance commence avec l'expérience, vient-elle tout entière de l'expérience ?",
+      mouvement: [
+        { from: "Il n'est pas douteux…", t: "Un point de départ admis par tous : sans objets qui frappent les sens, la faculté de connaître ne s'exercerait pas ; toute connaissance commence avec l'expérience." },
+        { from: "Mais, si toutes nos connaissances commencent…", t: "Le renversement : commencer avec l'expérience ne prouve pas que tout dérive d'elle." },
+        { from: "En effet, il se pourrait bien…", t: "L'hypothèse : la connaissance d'expérience serait un assemblage de ce que l'on reçoit et de ce que la faculté de connaître tire d'elle-même." }
+      ],
+      enjeux: "Dépasser l'opposition du rationalisme et de l'empirisme : le criticisme lie raison et expérience, condition de la possibilité des sciences.",
+      refs: [["la-science", "criticisme"], ["la-science", "synth-apriori"], ["la-science", "locke"], ["la-science", "inneisme"]],
+      questions: ["Pourquoi la connaissance commence-t-elle avec l'expérience ?", "Que fait la faculté de connaître de « la matière brute des impressions sensibles » ?", "Que signifie la différence entre « commencer avec » et « dériver de » l'expérience ?"],
+      piege: "Kant n'est ni rationaliste ni empiriste : il accorde à l'expérience le commencement, mais pas l'origine de toute la connaissance." },
     { id: "e-etiquettes", ns: ["langage"], author: "Bergson", src: "Bergson, Le Rire, chapitre III (1900)", book: ["le-langage", 3],
       text: "Enfin, pour tout dire, nous ne voyons pas les choses mêmes ; nous nous bornons, le plus souvent, à lire des étiquettes collées sur elles. Cette tendance, issue du besoin, s'est encore accentuée sous l'influence du langage. Car les mots (à l'exception des noms propres) désignent des genres. Le mot, qui ne note de la chose que sa fonction la plus commune et son aspect banal, s'insinue entre elle et nous, et en masquerait la forme à nos yeux si cette forme ne se dissimulait déjà derrière les besoins qui ont créé le mot lui-même. Et ce ne sont pas seulement les objets extérieurs, ce sont aussi nos propres états d'âme qui se dérobent à nous dans ce qu'ils ont d'intime, de personnel, d'originalement vécu. Quand nous éprouvons de l'amour ou de la haine, quand nous nous sentons joyeux ou tristes, est-ce bien notre sentiment lui-même qui arrive à notre conscience avec les mille nuances fugitives et les mille résonances profondes qui en font quelque chose d'absolument nôtre ? Nous serions alors tous romanciers, tous poètes, tous musiciens. Mais le plus souvent, nous n'apercevons de notre état d'âme que son déploiement extérieur. Nous ne saisissons de nos sentiments que leur aspect impersonnel, celui que le langage a pu noter une fois pour toutes parce qu'il est à peu près le même, dans les mêmes conditions, pour tous les hommes. Ainsi, jusque dans notre propre individu, l'individualité nous échappe. Nous nous mouvons parmi des généralités et des symboles, comme en un champ clos où notre force se mesure utilement avec d'autres forces ; et fascinés par l'action, attirés par elle, pour notre plus grand bien, sur le terrain qu'elle s'est choisi, nous vivons dans une zone mitoyenne entre les choses et nous, extérieurement aux choses, extérieurement aussi à nous-mêmes.",
       notes: ["Genres : catégories générales (le mot « arbre » vaut pour tous les arbres).", "Champ clos : terrain fermé où se déroulait un combat.", "Mitoyenne : intermédiaire, qui sépare."],

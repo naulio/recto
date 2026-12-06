@@ -25,6 +25,16 @@ window.RECTO_LIBRARY = {
       tone: "#b4532a"
     },
     {
+      id: "la-science",
+      type: "lecon",
+      file: "contenus/lecons/la-science.js",
+      title: "La science",
+      subject: "Philosophie",
+      level: "Terminale",
+      tagline: "Raison, expérience, théorie : comment la science nous fait connaître.",
+      tone: "#2c7a6b"
+    },
+    {
       id: "discours-de-la-methode",
       type: "livre",
       file: "contenus/livres/discours-de-la-methode.js",

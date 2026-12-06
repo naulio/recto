@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, "..");
 const win = { BOOKS: {} }; win.window = win; win.Recto = { add(id, d) { win.BOOKS[id] = d; } };
 vm.createContext(win);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), win, { filename: f });
-const SOURCES = ["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/livres/discours-de-la-methode.js",
+const SOURCES = ["contenus/bibliotheque.js", "contenus/lecons/le-langage.js", "contenus/lecons/l-art.js", "contenus/lecons/la-science.js", "contenus/livres/discours-de-la-methode.js",
   "contenus/hlp/hlp.js", "contenus/lecons/hlp-ch1-education.js", "contenus/bac/tronc-commun.js"];
 SOURCES.concat(["assets/bac.js", "assets/hlp.js"]).forEach(load);
 const norm = s => String(s).replace(/[’‘]/g, "'").replace(/\s+/g, " ").toLowerCase();
