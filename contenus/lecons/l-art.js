@@ -79,7 +79,7 @@ Recto.add("l-art", (function () {
       ],
       side: [
         { k: "def", w: "Travaux de commande", t: "Œuvres réalisées à la demande d'un commanditaire qui impose certaines exigences." },
-        { k: "ex", w: "Baudelaire traduit Poe", t: "Des moyens précis pour une fin : rendre au mieux le style et l'effet de l'œuvre de Poe." }
+        { k: "ex", w: "Baudelaire traduit Poe", t: "Des moyens précis pour une fin : rendre le style de Poe." }
       ],
       key: "L'artiste peut viser une fin précise et se donner des règles pour l'atteindre.",
       ns: ["intention"] },
@@ -450,10 +450,10 @@ Recto.add("l-art", (function () {
       ns: ["reverdy"] },
 
     { id: "abstrait", part: 3, sec: "B. Représentation", title: "Le bon artiste et l'art abstrait",
-      lead: "Si l'art transmute le réel extérieur en réel intérieur, à quoi reconnaît-on celui qui y parvient, et que devient la représentation quand elle ne figure plus rien ?",
+      lead: "Que devient la représentation quand elle ne figure plus rien ?",
       body: [
-        "Le *bon artiste*, celui qui est fin dans son métier, ne donne pas à voir le réel tel quel, mais tel qu'il le perçoit. ==L'art ne reproduit pas l'extérieur : il propose l'intérieur de ce que perçoit et ressent l'artiste==. Cela suppose de la *maîtrise* : écrire exactement comme on parle, sans savoir-faire, n'est pas symboliser. Sur un thème très traité comme l'amour, Maupassant fait percevoir ce qu'il a ressenti, là où un écrivain de bas étage, sans savoir écrire, raconte la même chose.",
-        "*L'art abstrait* ne figure rien, ni coucher de soleil ni personne, et dit au plus haut point ce que ressent l'artiste. Extrêmement symbolique, il n'éloigne pas pour autant de la réalité. Sans image, le sens est inaccessible a priori : il faut l'expliquer, par l'artiste ou par quelqu'un qui s'y connaît. Les colonnes de *Buren*, dans la cour du Palais-Royal, paraissent d'abord sans intérêt et prennent du sens quand on les explique."
+        "Le *bon artiste*, celui qui est fin dans son métier, ne donne pas à voir le réel tel quel, mais tel qu'il le perçoit. ==L'art ne reproduit pas l'extérieur : il propose l'intérieur de ce que perçoit et ressent l'artiste==. Cela suppose de la *maîtrise* : écrire exactement comme on parle, sans savoir-faire, n'est pas symboliser. Sur l'amour, Maupassant fait percevoir ce qu'il a ressenti ; un écrivain sans métier raconte seulement la même chose.",
+        "*L'art abstrait* ne figure rien, ni coucher de soleil ni personne, et dit au plus haut point ce que ressent l'artiste. Extrêmement symbolique, il n'éloigne pas pour autant de la réalité. Son sens, d'abord inaccessible, demande une explication : les colonnes de *Buren*, dans la cour du Palais-Royal, prennent sens une fois expliquées."
       ],
       side: [
         { k: "def", w: "Art abstrait", t: "Art qui ne figure rien et symbolise ce que ressent l'artiste ; souvent inaccessible sans explication." },
@@ -463,10 +463,10 @@ Recto.add("l-art", (function () {
       ns: ["abstrait"] },
 
     { id: "van-gogh", part: 3, sec: "C. L'art nous apprend à voir", title: "Heidegger et le jaune de Van Gogh",
-      lead: "L'art peut-il faire saisir ce que la science du même objet laisse échapper ? « Apprendre à voir » ne signifie pas apprendre scientifiquement : l'art fait apercevoir ce à quoi l'on ne prêtait pas attention.",
+      lead: "L'art peut-il faire saisir ce que la science du même objet laisse échapper ?",
       body: [
         "Pour la *physique* (du grec *phusis*, « la nature »), une couleur est une longueur d'onde : les objets n'ont pas de couleur en eux-mêmes, ils renvoient plus ou moins les rayons lumineux, et sans lumière il n'y a pas de couleur.",
-        "*Heidegger* fait comprendre que le jaune du champ de blé de *Van Gogh* est bien plus signifiant pour nous que la réalité physique d'une couleur. Devant la toile, on ne pense pas à une longueur d'onde mesurable : même un physicien qui regarde un tableau regarde le tableau.",
+        "*Heidegger* fait comprendre que le jaune du champ de blé de *Van Gogh* est bien plus signifiant pour nous que la réalité physique d'une couleur. Même un physicien qui regarde un tableau regarde le tableau, pas une longueur d'onde.",
         "Dans *Champ de blé aux corbeaux*, rien n'est réaliste : un chemin vers le fond, un ciel de couleur étrange, des corbeaux dessinés en V. Pourtant ==le tableau fait réaliser ce qu'est un temps perturbé==, un ciel et un champ qui subissent le vent, une sorte de tempête."
       ],
       side: [

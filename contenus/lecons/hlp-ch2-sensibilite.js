@@ -249,14 +249,14 @@ Recto.add("hlp-ch2-sensibilite", (function () {
       lead: "Le paysage plaît et inquiète à la fois : il devient un miroir.",
       body: [
         "Dès lors, les paysages ne sont plus simplement bucoliques : ils deviennent *ambivalents*, car ils plaisent mais inquiètent. Un sentiment ambivalent peut produire de l'*angoisse* : on ne sait plus quoi en penser, on trouve cela merveilleux et dangereux.",
-        "Devenu un inconnu, le paysage devient un *milieu fantastique* : on y imagine d'abord des êtres merveilleux (elfes, fées, trolls), puis des êtres violents et destructeurs (Mary Shelley). Il est alors à la fois lieu d'*exploration naturelle* (on le décrit tel qu'il est) et d'*exploration imaginaire* (rites, cultes, monde fantasmagorique).",
+        "Devenu un inconnu, le paysage devient un *milieu fantastique* : on y imagine d'abord des êtres merveilleux (elfes, fées, trolls), puis des êtres violents et destructeurs (Mary Shelley). Il est à la fois lieu d'*exploration naturelle* et d'*exploration imaginaire*.",
         "Cette exploration imaginaire explore aussi l'*intériorité du sujet* : c'est un *mouvement réflexif*, qui fait revenir à soi. ==Le monde imaginaire est un miroir de l'humain==, qui s'y réinterroge, comme dans les films d'horreur."
       ],
       side: [
         { k: "def", w: "Ambivalent", t: "Qui plaît mais inquiète : un tel sentiment peut produire de l'angoisse." },
         { k: "def", w: "Mouvement réflexif", t: "Mouvement qui fait revenir à soi, comme le reflet d'un miroir." }
       ],
-      key: "Le paysage romantique est ambivalent (il plaît, il inquiète), fantastique, et sert de miroir : un mouvement réflexif qui ramène à soi.",
+      key: "Le paysage romantique est ambivalent et fantastique : un miroir qui ramène à soi.",
       ns: ["ambivalent", "reflexif"] },
 
     /* ---------- IV. Souffrance et ville ---------- */
