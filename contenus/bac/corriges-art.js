@@ -250,6 +250,32 @@ Object.assign(window.RECTO_CORRIGES, {
     conclusion: "L'art peut nous apprendre quelque chose, si l'on n'attend pas de lui ce que donnent les sciences. Il ne fournit pas une connaissance exacte et, comme forme de vérité, il est dépassé par la pensée conceptuelle. Mais en saisissant l'essentiel de l'expérience humaine, en la symbolisant et en éduquant le regard, il fait comprendre les passions des hommes et voir autrement le monde."
   },
 
+  "L-l-art-build-11": {
+    intro: "Voir semble naturel : les yeux ouverts, on voit ce qu'il y a. Pourtant on peut avoir une chose sous les yeux sans y prêter attention. Apprendre à voir, c'est alors s'apercevoir de ce que l'on n'avait pas remarqué, et non acquérir un savoir scientifique. L'art, qui invente et transforme sans rien expliquer comme le fait la science, peut-il pourtant changer notre manière de voir le monde ? L'art paraît d'abord ne rien nous apprendre ; il fait pourtant réaliser ce qu'on n'avait pas aperçu, et multiplie les mondes.",
+    parties: [
+      { titre: "I. L'art semble ne rien nous apprendre du réel",
+        args: [
+          { idee: "Comme étape du savoir à l'image des sciences, l'art a perdu d'avance : la rigueur scientifique est d'une tout autre hauteur, et les sciences savent expliquer et prévoir.", ref: "Hegel : « L'art reste pour nous, quant à sa suprême destination, une chose du passé. »" },
+          { idee: "Un réalisateur peut déformer l'histoire : attendre d'un film le réalisme historique est perdu d'avance.", ref: "Gladiator : Maximus n'a pas existé ; Stargate." },
+          { idee: "Le peintre ne représente que l'apparence des choses sans en connaître la nature : son œuvre n'apprend rien du métier qu'elle montre.", ref: "Platon, La République, livre X." }
+        ],
+        transition: "Mais ce qui est perdu d'avance, c'est d'attendre de l'art un savoir scientifique : il peut faire apercevoir autre chose." },
+      { titre: "II. Pourtant il fait réaliser ce que l'on n'avait pas aperçu",
+        args: [
+          { idee: "Le jaune d'un champ de blé est plus signifiant pour nous que la longueur d'onde de la couleur : le tableau fait réaliser ce qu'est un temps perturbé, sans aucun réalisme.", ref: "Heidegger et Van Gogh, Champ de blé aux corbeaux." },
+          { idee: "La nature « imite » l'art, non au sens littéral : les peintres n'ont pas créé le brouillard, ils en ont fait réaliser la teneur et la magnificence.", ref: "Oscar Wilde : « Les brouillards de Londres ont été inventés par Turner et Monet. »" },
+          { idee: "Ce n'était pas inconnu : on ne l'avait pas réalisé. L'art change le regard, non les connaissances scientifiques.", ref: "Klee : « L'art ne reproduit pas le visible ; il rend visible. »" }
+        ],
+        transition: "Si l'art change le regard, il transforme notre rapport au monde jusqu'à le multiplier." },
+      { titre: "III. Il transforme notre rapport au monde et le multiplie",
+        args: [
+          { idee: "Le but de l'art n'est pas de constituer un double maniable de l'univers : les artistes habiles font aller au-delà des habitudes et des goûts habituels.", ref: "Francastel ; Stravinsky, Le Sacre du printemps." },
+          { idee: "L'art donne autant de mondes à disposition qu'il y a d'artistes originaux : ce sont des facettes du monde réel, non des mondes imaginaires.", ref: "Proust, Le Temps retrouvé." }
+        ] }
+    ],
+    conclusion: "L'art ne nous apprend pas à voir comme la science nous apprend à comprendre : il ne démontre, n'explique ni ne prévoit. Il fait pourtant apercevoir ce qui était là sans être remarqué, change le regard et multiplie les façons de percevoir le monde. Apprendre à voir ne désigne donc pas un savoir, mais une attention nouvelle au réel, et c'est tant mieux pour l'art."
+  },
+
   "S-x-art-verite": {
     intro: "Le romancier invente des personnages, le peintre corrige les corps, le cinéaste modifie l'histoire. Mentir, c'est dire le faux pour tromper ; l'art, lui, représente, transforme, crée. Toute invention est-elle pour autant une tromperie ? Si l'art invente et transforme, nous trompe-t-il, ou nous montre-t-il une autre vérité ? L'art paraît d'abord trompeur, parce qu'il imite les apparences ; mais il ne prétend pas copier, et une fiction avouée ne ment pas ; il dit enfin une autre vérité, celle de l'expérience vécue.",
     parties: [

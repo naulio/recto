@@ -447,7 +447,101 @@ Recto.add("l-art", (function () {
         { k: "plus", w: "Bilan du cours", t: "L'œuvre vit par son public (I), le goût s'éduque (II), l'art représente et symbolise (III)." }
       ],
       key: "L'art donne à voir l'intériorité de l'artiste : ses impressions, ses émotions, les significations qu'il associe au monde.",
-      ns: ["reverdy"] }
+      ns: ["reverdy"] },
+
+    { id: "abstrait", part: 3, sec: "B. Représentation", title: "Le bon artiste et l'art abstrait",
+      lead: "Si l'art transmute le réel extérieur en réel intérieur, à quoi reconnaît-on celui qui y parvient, et que devient la représentation quand elle ne figure plus rien ?",
+      body: [
+        "Le *bon artiste*, celui qui est fin dans son métier, ne donne pas à voir le réel tel quel, mais tel qu'il le perçoit. ==L'art ne reproduit pas l'extérieur : il propose l'intérieur de ce que perçoit et ressent l'artiste==. Cela suppose de la *maîtrise* : écrire exactement comme on parle, sans savoir-faire, n'est pas symboliser. Sur un thème très traité comme l'amour, Maupassant fait percevoir ce qu'il a ressenti, là où un écrivain de bas étage, sans savoir écrire, raconte la même chose.",
+        "*L'art abstrait* ne figure rien, ni coucher de soleil ni personne, et dit au plus haut point ce que ressent l'artiste. Extrêmement symbolique, il n'éloigne pas pour autant de la réalité. Sans image, le sens est inaccessible a priori : il faut l'expliquer, par l'artiste ou par quelqu'un qui s'y connaît. Les colonnes de *Buren*, dans la cour du Palais-Royal, paraissent d'abord sans intérêt et prennent du sens quand on les explique."
+      ],
+      side: [
+        { k: "def", w: "Art abstrait", t: "Art qui ne figure rien et symbolise ce que ressent l'artiste ; souvent inaccessible sans explication." },
+        { k: "warn", t: "L'abstraction n'est pas un parti pris de modernité : c'est une manière de dire symboliquement ce que l'on ressent." }
+      ],
+      key: "Le bon artiste fait percevoir ce qu'il ressent, non le réel tel quel ; l'art abstrait, qui ne figure rien, symbolise au plus haut point.",
+      ns: ["abstrait"] },
+
+    { id: "van-gogh", part: 3, sec: "C. L'art nous apprend à voir", title: "Heidegger et le jaune de Van Gogh",
+      lead: "L'art peut-il faire saisir ce que la science du même objet laisse échapper ? « Apprendre à voir » ne signifie pas apprendre scientifiquement : l'art fait apercevoir ce à quoi l'on ne prêtait pas attention.",
+      body: [
+        "Pour la *physique* (du grec *phusis*, « la nature »), une couleur est une longueur d'onde : les objets n'ont pas de couleur en eux-mêmes, ils renvoient plus ou moins les rayons lumineux, et sans lumière il n'y a pas de couleur.",
+        "*Heidegger* fait comprendre que le jaune du champ de blé de *Van Gogh* est bien plus signifiant pour nous que la réalité physique d'une couleur. Devant la toile, on ne pense pas à une longueur d'onde mesurable : même un physicien qui regarde un tableau regarde le tableau.",
+        "Dans *Champ de blé aux corbeaux*, rien n'est réaliste : un chemin vers le fond, un ciel de couleur étrange, des corbeaux dessinés en V. Pourtant ==le tableau fait réaliser ce qu'est un temps perturbé==, un ciel et un champ qui subissent le vent, une sorte de tempête."
+      ],
+      side: [
+        { k: "def", w: "Apprendre à voir", t: "Non un apprentissage scientifique, mais le fait de s'apercevoir de ce à quoi l'on ne prêtait pas attention." },
+        { k: "warn", t: "Une scène qui n'est pas plausible n'est pas pour autant dépourvue de sens." }
+      ],
+      key: "Un tableau sans réalisme peut être plus signifiant que la réalité physique : l'art fait réaliser ce que la mesure ne dit pas.",
+      ns: ["heidegger"] },
+
+    { id: "wilde", part: 3, sec: "C. L'art nous apprend à voir", title: "Wilde : la nature imite l'art",
+      lead: "On répète que l'art imite la nature. Renverser la formule montre ce que l'art apporte : il apprend à percevoir ce que la nature offre déjà.",
+      body: [
+        "Si l'art imite la nature, on peut inverser l'idée : ==c'est peut-être la nature qui imite l'art==. Ce n'est pas à prendre au sens littéral, ce qui serait absurde, mais au sens où l'art permet de réaliser ce qu'il y a à saisir dans la nature. Ce n'est pas un savoir scientifique : l'art est moins précis que la science et ne procède pas par expérimentation.",
+        "*Oscar Wilde* en donne l'illustration avec les brouillards de Londres. *Turner*, peintre romantique anglais, précurseur de l'impressionnisme, et *Monet*, impressionniste, n'ont pas créé physiquement ces brouillards, que le climat londonien et la Tamise produisent en abondance. ==Ils en ont fait réaliser la teneur et la magnificence== : ils ont appris à les voir, à les percevoir."
+      ],
+      side: [
+        { k: "q", t: "Les brouillards de Londres ont été inventés par Turner et Monet.", a: "Oscar Wilde" },
+        { k: "warn", t: "La phrase de Wilde n'est pas littérale : les peintres n'ont pas fabriqué le brouillard, ils ont appris à le percevoir." }
+      ],
+      key: "La nature « imite » l'art au sens où l'art apprend à la percevoir : le brouillard existait, mais on ne savait pas le voir.",
+      ns: ["wilde"] },
+
+    { id: "francastel", part: 3, sec: "C. L'art nous apprend à voir", title: "Francastel, Stravinsky : transformer le rapport au monde",
+      lead: "L'art peut transformer notre rapport au monde parce qu'il nous fait réaliser quelque chose que nous n'avions pas saisi.",
+      body: [
+        "Un film de guerre qui montre l'horreur de la guerre peut la faire mieux saisir que la description la plus dure d'un historien, même après de nombreuses lectures.",
+        "Pour *Francastel*, le but de l'art n'est pas de constituer un double maniable de l'univers : il est à la fois de l'explorer et de l'informer d'une manière nouvelle. ==Les artistes habiles nous font aller au-delà de nos habitudes et de nos goûts habituels==, percevoir autrement et entrer dans un autre monde, parfois très éloigné dans le temps.",
+        "*Stravinsky* en offre un exemple avec *Le Sacre du printemps* : œuvre dissonante et dure, accueillie avec hostilité, elle a ouvert des voies sur l'harmonie possible, très utilisées ensuite."
+      ],
+      side: [
+        { k: "ex", w: "Le Sacre du printemps", t: "Une musique d'abord rejetée qui a changé ce que l'on peut entendre." }
+      ],
+      key: "L'art n'est pas un double de l'univers : il l'explore d'une manière nouvelle et transforme notre rapport au monde.",
+      ns: ["francastel"] },
+
+    { id: "proust-mondes", part: 3, sec: "C. L'art nous apprend à voir", title: "Proust : autant de mondes que d'artistes originaux",
+      lead: "Il n'y a qu'un seul monde, le nôtre. L'art le fait pourtant se multiplier.",
+      body: [
+        "*Proust* le soutient dans *Le Temps retrouvé*, dernier livre de *À la recherche du temps perdu* : grâce à l'art, au lieu de voir un seul monde, le nôtre, on le voit se multiplier, et l'on dispose d'autant de mondes qu'il y a d'artistes originaux.",
+        "Il ne s'agit pas de mondes qui n'existent pas. Ces artistes font percevoir le monde sous de multiples facettes, qui peuvent émouvoir, surprendre, interpeller, être trouvées magnifiques ou détestables : ==au moins elles sont là==.",
+        "Le mot « originaux » compte : reprendre des choses déjà éculées, sans déroger aux bases admises, n'innove pas."
+      ],
+      side: [
+        { k: "def", w: "Original", t: "Qui innove, au lieu de reprendre ce qui est déjà admis." },
+        { k: "warn", t: "Ces mondes multipliés ne sont pas imaginaires : ce sont autant de façons de percevoir le monde." }
+      ],
+      key: "Chaque artiste original fait percevoir le monde sous une facette nouvelle : l'art multiplie les mondes à notre disposition.",
+      ns: ["proust-mondes"] },
+
+    { id: "klee", part: 3, sec: "C. L'art nous apprend à voir", title: "Klee : l'art rend visible",
+      lead: "L'art ne se contente pas de montrer ce qui se voit déjà : il donne à voir ce à quoi l'on ne faisait pas attention.",
+      body: [
+        "Pour *Klee*, ==l'art ne reproduit pas le visible, il rend visible==. Il donne à voir quelque chose à quoi l'on ne faisait pas forcément attention. Ce n'était pas inconnu : on ne l'avait pas réalisé, comme les brouillards de Londres avant Turner et Monet.",
+        "L'idée est rapprochée de Bergson : on perçoit parfois sans apercevoir, faute d'avoir prêté attention. L'art permet ainsi de *se réapproprier le monde*.",
+        "C'est pourquoi des œuvres bouleversent et peuvent changer le regard que l'on porte sur les choses, et non les connaissances scientifiques."
+      ],
+      side: [
+        { k: "q", t: "L'art ne reproduit pas le visible ; il rend visible.", a: "Klee, Théorie de l'art moderne" },
+        { k: "def", w: "Percevoir sans apercevoir", t: "Avoir sous les yeux sans y prêter attention." }
+      ],
+      key: "L'art rend visible ce qui était là sans être aperçu : il change le regard, non les connaissances scientifiques.",
+      ns: ["klee"] },
+
+    { id: "art-science", part: 3, sec: "C. L'art nous apprend à voir", title: "Art et science : faire réaliser ou faire comprendre",
+      lead: "L'art n'est pas la seule activité à faire réaliser le monde. Une autre cherche à le faire comprendre, saisir, expliquer : la science.",
+      body: [
+        "Si l'art devait être une étape du savoir à l'image des sciences, il aurait *perdu d'avance*. La rigueur scientifique est d'une tout autre hauteur que celle du meilleur artiste, et la véracité d'un discours scientifique n'a rien à voir avec l'opinion : la gravitation universelle vaut partout et tout le temps, « 5 + 5 = 10 » se démontre, la physique nucléaire se vérifie par ses conséquences. Les sciences savent expliquer et prévoir.",
+        "Les films historiques le montrent. Dans *Gladiator*, Maximus n'a pas existé et il restitue la République, alors que Rome est restée un empire. Un réalisateur peut même déformer volontairement l'histoire : *Stargate* fait des dieux égyptiens des extraterrestres. Ces œuvres peuvent être des chefs-d'œuvre, mais ==attendre d'elles le réalisme historique est perdu d'avance==.",
+        "C'est *tant mieux pour l'art* : avec la rigueur de la science, ce ne serait plus de l'art."
+      ],
+      side: [
+        { k: "ex", w: "Prévoir", t: "La physique peut dire à quelle heure le soleil se lèvera dans six mois ; l'art ne prévoit rien de tel." }
+      ],
+      key: "L'art ne rivalise pas avec la science : il fait réaliser le monde, la science le fait comprendre et prévoir ; c'est tant mieux pour l'art.",
+      ns: ["art-science"] }
   ];
 
   /* ---------------- FICHES ---------------- */
@@ -601,7 +695,42 @@ Recto.add("l-art", (function () {
       essentiel: "Pour Reverdy, la poésie est « l'acte magique de transmutation du réel extérieur en réel intérieur ». L'artiste exprime ce que l'expérience a provoqué en lui : la madeleine de Proust, Debussy, Kandinsky.",
       retenir: ["Réel extérieur : ce que l'artiste perçoit.", "Réel intérieur : la manière dont il vit et ressent cette expérience.", "La madeleine : une sensation présente ouvre un monde intérieur.", "Debussy, Kandinsky : impressions et correspondances."],
       citation: "L'acte magique de transmutation du réel extérieur en réel intérieur.", piege: "L'art ne reproduit plus simplement l'extérieur : il donne à voir l'intériorité.",
-      video: "Reverdy poésie réel intérieur" }
+      video: "Reverdy poésie réel intérieur" },
+    "abstrait": { part: 3, title: "Le bon artiste et l'art abstrait",
+      essentiel: "Le bon artiste ne donne pas à voir le réel tel quel, mais tel qu'il le perçoit : il maîtrise son art pour faire percevoir ce qu'il a ressenti, même à partir d'un thème très traité. L'art abstrait, qui ne figure rien, est extrêmement symbolique et demande souvent à être expliqué (les colonnes de Buren).",
+      retenir: ["L'art ne reproduit pas l'extérieur : il propose l'intérieur de ce que perçoit et ressent l'artiste.", "Écrire exactement comme on parle, sans maîtrise, n'est pas symboliser.", "L'art abstrait ne figure rien et dit au plus haut point ce que ressent l'artiste.", "Sans image, le sens est inaccessible a priori : il faut l'expliquer."],
+      citation: "", piege: "L'abstraction n'éloigne pas de la réalité et n'est pas un simple parti pris de modernité : c'est une manière de dire symboliquement ce que l'on ressent.",
+      video: "art abstrait symbole Buren colonnes Palais-Royal" },
+    "heidegger": { part: 3, title: "Heidegger et le jaune de Van Gogh",
+      essentiel: "Pour la physique, une couleur est une longueur d'onde. Pourtant, selon Heidegger, le jaune du champ de blé de Van Gogh est bien plus signifiant pour nous que cette réalité physique : le tableau, sans réalisme, fait réaliser ce qu'est un temps perturbé.",
+      retenir: ["Les objets n'ont pas de couleur en eux-mêmes : ils renvoient plus ou moins la lumière.", "Devant un tableau, on ne pense pas à la longueur d'onde.", "Champ de blé aux corbeaux : ciel étrange, corbeaux en V, rien de réaliste.", "Apprendre à voir n'est pas un apprentissage scientifique."],
+      citation: "", piege: "Une scène qui n'est pas plausible n'est pas pour autant dépourvue de sens.",
+      video: "Heidegger Van Gogh couleur champ de blé aux corbeaux" },
+    "wilde": { part: 3, title: "Wilde : la nature imite l'art",
+      essentiel: "On peut renverser l'idée que l'art imite la nature : c'est peut-être la nature qui imite l'art, non au sens littéral, mais parce que l'art permet de réaliser ce qu'il y a à saisir dans la nature. Turner et Monet ont fait voir les brouillards de Londres.",
+      retenir: ["Le renversement n'est pas à prendre au sens littéral.", "L'art est moins précis que la science : pas d'expérimentation.", "Turner, romantique anglais, précurseur de l'impressionnisme ; Monet, impressionniste.", "Les peintres ont fait réaliser la teneur et la magnificence des brouillards."],
+      citation: "Les brouillards de Londres ont été inventés par Turner et Monet.", piege: "Les peintres n'ont pas créé physiquement les brouillards : ils ont appris à les percevoir.",
+      video: "Oscar Wilde les brouillards de Londres Turner Monet" },
+    "francastel": { part: 3, title: "Francastel, Stravinsky : transformer le rapport au monde",
+      essentiel: "L'art peut transformer notre rapport au monde. Pour Francastel, son but n'est pas de constituer un double maniable de l'univers, mais de l'explorer et de l'informer d'une manière nouvelle. Les artistes habiles nous font entrer dans un autre monde ; Stravinsky, avec Le Sacre du printemps, a ouvert des voies nouvelles.",
+      retenir: ["Un film de guerre peut faire mieux saisir l'horreur que la description d'un historien.", "L'art n'est pas un double maniable de l'univers.", "Les artistes habiles font aller au-delà des habitudes et des goûts habituels.", "Le Sacre du printemps : une œuvre dissonante, d'abord accueillie avec hostilité."],
+      citation: "", piege: "Transformer le rapport au monde ne veut pas dire fournir un savoir scientifique.",
+      video: "Francastel art et technique Stravinsky Sacre du printemps" },
+    "proust-mondes": { part: 3, title: "Proust : autant de mondes que d'artistes originaux",
+      essentiel: "Pour Proust (Le Temps retrouvé), grâce à l'art, le monde, au lieu de rester un seul, le nôtre, se multiplie : on a autant de mondes à sa disposition qu'il y a d'artistes originaux. Ces mondes sont autant de facettes du monde réel.",
+      retenir: ["Un seul monde, le nôtre, qui se multiplie grâce à l'art.", "Autant de mondes que d'artistes originaux.", "Ces mondes existent : ce sont des façons de percevoir, qui émeuvent, surprennent, interpellent.", "Être original, c'est innover, non reprendre ce qui est déjà éculé."],
+      citation: "", piege: "Les mondes multipliés ne sont pas des mondes imaginaires qui n'existent pas.",
+      video: "Proust Le Temps retrouvé autant de mondes que d'artistes originaux" },
+    "klee": { part: 3, title: "Klee : l'art rend visible",
+      essentiel: "Pour Klee, l'art ne reproduit pas le visible : il rend visible ce à quoi l'on ne faisait pas attention, sans que ce soit inconnu. L'idée est rapprochée de Bergson (percevoir sans apercevoir). L'art permet de se réapproprier le monde et change le regard, non les connaissances scientifiques.",
+      retenir: ["L'art donne à voir ce qui n'était pas réalisé.", "Exemple : les brouillards de Londres avec Turner et Monet.", "Percevoir sans apercevoir : ne pas avoir prêté attention.", "L'art change le regard, non les connaissances scientifiques."],
+      citation: "L'art ne reproduit pas le visible ; il rend visible.", piege: "Rendre visible n'est pas expliquer : cela relève de la science.",
+      video: "Paul Klee l'art ne reproduit pas le visible il rend visible" },
+    "art-science": { part: 3, title: "Art et science : faire réaliser ou faire comprendre",
+      essentiel: "L'art n'est pas la seule activité à faire réaliser le monde : la science cherche à le faire comprendre, expliquer et prévoir, avec une rigueur d'une autre hauteur. Si l'on attend de l'art le réalisme historique ou scientifique, c'est perdu d'avance ; c'est tant mieux pour l'art, sinon il serait de la science.",
+      retenir: ["La véracité scientifique n'a rien à voir avec l'opinion (gravitation, calcul, physique nucléaire).", "Les sciences savent expliquer et prévoir.", "Gladiator, Stargate : un réalisateur peut déformer l'histoire.", "L'art et la science sont deux manières de saisir le monde."],
+      citation: "", piege: "Le film historique peut être un chef-d'œuvre : seule l'attente de réalisme historique est perdue d'avance.",
+      video: "art et science rigueur films historiques Gladiator philosophie" }
   };
 
   /* ---------------- EXERCICES ---------------- */
@@ -1190,6 +1319,155 @@ Recto.add("l-art", (function () {
       cit: "L'art reste pour nous, quant à sa suprême destination, une chose du passé." }
   ]);
 
+  /* Compléments : « L'art nous apprend à voir », le bon artiste et l'art abstrait, art et science */
+  add("qcm", [
+    { notion: "abstrait", q: "À quoi reconnaît-on un bon artiste, selon le cours ?",
+      options: ["Il maîtrise son art pour faire percevoir ce qu'il a ressenti, même d'un thème très traité", "Il écrit exactement comme il parle, sans artifice, pour rester fidèle au réel", "Il reproduit le réel extérieur avec le plus d'exactitude et de précision possibles", "Il choisit toujours un thème nouveau que personne n'a encore traité avant lui"], answer: 0,
+      explain: "Le bon artiste propose l'intérieur de ce qu'il perçoit et ressent, non l'extérieur tel quel." },
+    { notion: "abstrait", q: "Pourquoi l'art abstrait est-il souvent difficile d'accès ?",
+      options: ["Sans image, le sens est inaccessible a priori : il faut qu'on l'explique", "Il s'éloigne de la réalité et ne symbolise plus rien du tout du réel", "Il demande moins de maîtrise que l'art figuratif, et le public s'en détourne", "Il ne dit rien de ce que ressent l'artiste, qui s'en tient à la forme"], answer: 0,
+      explain: "L'art abstrait est extrêmement symbolique ; l'explication vient de l'artiste ou de quelqu'un qui s'y connaît (Buren)." },
+    { notion: "heidegger", q: "Que montre l'exemple du jaune du champ de blé de Van Gogh ?",
+      options: ["Il est plus signifiant pour nous que la longueur d'onde de la couleur", "Il reproduit fidèlement la réalité physique d'un champ de blé en été", "Il prouve que les couleurs existent dans les objets, indépendamment de la lumière", "Il est moins parlant que la mesure du physicien, bien plus précise"], answer: 0,
+      explain: "Devant un tableau, on ne pense pas à la longueur d'onde : même un physicien qui regarde une toile regarde la toile." },
+    { notion: "heidegger", q: "Que fait réaliser le tableau Champ de blé aux corbeaux ?",
+      options: ["Ce qu'est un temps perturbé, un ciel et un champ qui subissent le vent", "Ce qu'est un champ de blé réel, tel qu'on le voit un jour d'été", "Ce que sont les corbeaux, dont le tableau donne une description exacte", "Ce qu'est une longueur d'onde, par le choix précis de la couleur jaune"], answer: 0,
+      explain: "Rien n'y est réaliste, et pourtant le tableau est plus parlant pour nous que la réalité physique." },
+    { notion: "wilde", q: "Comment comprendre « la nature imite l'art » ?",
+      options: ["Non au sens littéral : l'art permet de réaliser ce qu'il y a à saisir dans la nature", "Au sens littéral : les peintres ont créé physiquement les brouillards de Londres", "Au sens où la nature est supérieure à l'art, comme l'affirme Cicéron", "Au sens où l'art donne une connaissance scientifique de la nature, par l'expérimentation"], answer: 0,
+      explain: "Turner et Monet n'ont pas créé le brouillard : ils en ont fait réaliser la teneur et la magnificence." },
+    { notion: "wilde", q: "Que sont Turner et Monet pour le cours ?",
+      options: ["Deux peintres qui ont appris à percevoir les brouillards de Londres", "Deux météorologues qui ont expliqué les brouillards de Londres", "Deux écrivains qui ont décrit les brouillards de Londres", "Deux architectes qui ont construit la ville de Londres"], answer: 0,
+      explain: "Turner, romantique anglais précurseur de l'impressionnisme ; Monet, impressionniste." },
+    { notion: "francastel", q: "Pourquoi un film de guerre peut-il mieux faire saisir l'horreur qu'un historien ?",
+      options: ["Il peut la faire réaliser mieux que la description la plus dure, même après de nombreuses lectures", "Il est plus exact que le récit d'un historien, car il filme les faits tels qu'ils sont", "Il remplace la connaissance historique, devenue inutile pour comprendre la guerre", "Il fait réellement vivre la guerre au spectateur, comme s'il y était"], answer: 0,
+      explain: "L'art peut transformer notre rapport au monde en nous faisant réaliser quelque chose." },
+    { notion: "francastel", q: "Que montre l'exemple du Sacre du printemps de Stravinsky ?",
+      options: ["Une œuvre dissonante, d'abord mal accueillie, a ouvert des voies sur l'harmonie possible", "Une œuvre harmonieuse a été admirée dès sa création, sans aucune difficulté", "Une œuvre ne vaut que si le public l'applaudit tout de suite et en masse", "Une œuvre musicale doit rester fidèle aux bases admises de l'harmonie"], answer: 0,
+      explain: "Les artistes habiles nous font aller au-delà de nos habitudes et de nos goûts habituels." },
+    { notion: "proust-mondes", q: "Selon Proust, que nous apporte l'art ?",
+      options: ["Autant de mondes à notre disposition qu'il y a d'artistes originaux", "Un monde unique et définitif, que tous les artistes se contentent de copier", "Des mondes imaginaires qui n'existent pas dans la réalité", "Une explication scientifique du monde, plus précise que celle des sciences"], answer: 0,
+      explain: "Le Temps retrouvé : le monde se multiplie, sous de multiples facettes." },
+    { notion: "proust-mondes", q: "Pourquoi le mot « originaux » compte-t-il ?",
+      options: ["Reprendre des choses déjà éculées sans déroger aux bases admises n'innove pas", "Seuls les artistes morts depuis longtemps sont vraiment originaux", "Il suffit de plaire au plus grand nombre pour faire percevoir un monde nouveau", "L'originalité consiste à copier la nature avec le plus d'exactitude"], answer: 0,
+      explain: "Chaque artiste original fait percevoir le monde autrement." },
+    { notion: "klee", q: "Que veut dire Klee par « il rend visible » ?",
+      options: ["L'art donne à voir ce qui était là, mais qu'on n'avait pas aperçu", "L'art fabrique des objets nouveaux qui n'existaient pas auparavant", "L'art explique scientifiquement ce que l'on voyait mal à l'œil nu", "L'art reproduit plus fidèlement que l'œil ce qui se voit déjà"], answer: 0,
+      explain: "Ce n'est pas qu'on ne le connaissait pas : on ne l'avait pas réalisé." },
+    { notion: "klee", passage: "L'art ne reproduit pas le visible ; il rend visible.",
+      src: "Klee, Théorie de l'art moderne", q: "Quelle opposition cette phrase établit-elle ?",
+      options: ["Reproduire ce qui se voit déjà, ou faire apparaître ce qu'on n'avait pas aperçu", "Représenter la nature, ou représenter les idées abstraites des philosophes", "Imiter la réalité, ou la copier à l'identique, trait pour trait", "Montrer la beauté, ou montrer la laideur de ce qui nous entoure"], answer: 0,
+      explain: "L'art change le regard, non les connaissances scientifiques." },
+    { notion: "art-science", q: "Pourquoi l'art a-t-il « perdu d'avance » face à la science comme étape du savoir ?",
+      options: ["La rigueur scientifique est d'une tout autre hauteur, et sa véracité n'a rien à voir avec l'opinion", "Les scientifiques disposent de meilleurs outils que les artistes pour représenter la nature", "Le public préfère les sciences, qui sont plus utiles que les œuvres d'art", "L'art ne dit rien du réel, alors que les sciences en disent toujours quelque chose"], answer: 0,
+      explain: "La gravitation universelle, un calcul, la physique nucléaire : la science se démontre et se vérifie." },
+    { notion: "art-science", q: "Que montre l'exemple de Gladiator ?",
+      options: ["Un réalisateur modifie l'histoire : Maximus n'a pas existé et Rome est restée un empire", "Un film historique doit toujours respecter la vérité des faits pour être réussi", "Un film historique n'a aucune valeur artistique, puisqu'il déforme les événements", "Un film historique est une source d'information fiable sur l'Empire romain"], answer: 0,
+      explain: "Le film peut rester intéressant, mais en attendre le réalisme historique est perdu d'avance." }
+  ]);
+
+  add("vf", [
+    { notion: "abstrait", s: "Pour le cours, l'art abstrait éloigne forcément de la réalité.", a: false, explain: "Il est extrêmement symbolique : il dit ce que ressent l'artiste, sans éloigner de la réalité." },
+    { notion: "abstrait", s: "Écrire exactement comme on parle, sans maîtrise, est une manière de symboliser.", a: false, explain: "Un bon artiste a la maîtrise qui lui permet de faire percevoir ce qu'il a ressenti." },
+    { notion: "heidegger", s: "Le tableau Champ de blé aux corbeaux est réaliste.", a: false, explain: "Aucun champ de blé ni aucun corbeau ne ressemble à cela, et pourtant il est parlant." },
+    { notion: "heidegger", s: "Pour la physique, les objets possèdent une couleur en eux-mêmes.", a: false, explain: "Ils renvoient plus ou moins les rayons lumineux : sans lumière, pas de couleur." },
+    { notion: "wilde", s: "Les peintres ont physiquement créé les brouillards de Londres.", a: false, explain: "Prendre la formule de Wilde au sens littéral serait absurde." },
+    { notion: "wilde", s: "L'art est plus précis que la science pour saisir la nature.", a: false, explain: "L'art est moins précis que la science, qui procède par expérimentation." },
+    { notion: "francastel", s: "Pour Francastel, le but de l'art est de constituer un double maniable de l'univers.", a: false, explain: "Au contraire : l'art explore l'univers et l'informe d'une manière nouvelle." },
+    { notion: "francastel", s: "Le Sacre du printemps a d'abord été accueilli avec hostilité.", a: true, explain: "Œuvre dissonante et dure, elle a pourtant ouvert des voies très utilisées ensuite." },
+    { notion: "proust-mondes", s: "Les mondes que multiplie l'art, selon Proust, sont des mondes qui n'existent pas.", a: false, explain: "Ils existent : ce sont autant de facettes du monde, qu'on peut trouver magnifiques ou détestables." },
+    { notion: "klee", s: "Pour Klee, l'art fait connaître ce que l'on ignorait totalement.", a: false, explain: "Ce n'est pas qu'on ne le connaissait pas : on ne l'avait pas réalisé." },
+    { notion: "klee", s: "L'art peut changer notre regard sans changer nos connaissances scientifiques.", a: true, explain: "L'art permet de se réapproprier le monde, non d'expliquer." },
+    { notion: "art-science", s: "Pour le cours, il est regrettable que l'art n'ait pas la rigueur de la science.", a: false, explain: "C'est tant mieux pour l'art : avec cette rigueur, ce ne serait plus de l'art." },
+    { notion: "art-science", s: "Un film qui déforme l'histoire ne peut pas être un chef-d'œuvre.", a: false, explain: "Ces œuvres peuvent être des chefs-d'œuvre ; seule l'attente de réalisme historique est perdue d'avance." }
+  ]);
+
+  add("fill", [
+    { notion: "wilde", text: "Les brouillards de [[Londres]] ont été inventés par [[Turner]] et [[Monet]].", explain: "Oscar Wilde." },
+    { notion: "klee", text: "L'art ne [[reproduit]] pas le visible ; il rend [[visible]].", explain: "Klee, Théorie de l'art moderne." },
+    { notion: "heidegger", plain: true, text: "Pour la physique, une couleur est une [[longueur]] d'onde ; sans [[lumière|lumiere]], il n'y a pas de couleur.", explain: "Les objets n'ont pas de couleur en eux-mêmes." },
+    { notion: "proust-mondes", plain: true, text: "Grâce à l'art, le monde se [[multiplie]] : il y a autant de mondes qu'il y a d'artistes [[originaux]].", explain: "Proust, Le Temps retrouvé." },
+    { notion: "abstrait", plain: true, text: "L'art [[abstrait]] ne figure rien : il est extrêmement [[symbolique]].", explain: "Il dit au plus haut point ce que ressent l'artiste." },
+    { notion: "art-science", plain: true, text: "Les sciences savent [[expliquer]] et [[prévoir]] ; c'est tant mieux pour l'art.", explain: "Avec la rigueur de la science, l'art ne serait plus de l'art." }
+  ]);
+
+  add("part", [
+    { notion: "wilde", a: 3, quote: "Les brouillards de Londres ont été inventés par Turner et Monet.", explain: "Partie III, C : l'art nous apprend à voir." },
+    { notion: "klee", a: 3, quote: "L'art ne reproduit pas le visible ; il rend visible.", explain: "Partie III, C : l'art nous apprend à voir." }
+  ]);
+
+  add("order", [
+    { part: 3, notion: "klee", q: "Remettre dans l'ordre le raisonnement « l'art nous apprend à voir ».",
+      items: ["Un tableau peut être plus signifiant que la réalité physique (Heidegger, Van Gogh)", "La nature imite l'art, non au sens littéral (Wilde)", "L'art transforme notre rapport au monde (Francastel, Stravinsky)", "L'art multiplie les mondes (Proust)", "L'art rend visible (Klee)", "La science, elle, fait comprendre le monde"],
+      explain: "De l'exemple de Van Gogh à la limite : l'art fait réaliser, la science fait comprendre." }
+  ]);
+
+  add("match", [
+    { part: 3, q: "Associer chaque référence à l'idée qu'elle illustre (apprendre à voir).",
+      pairs: [
+        { l: "Heidegger, Van Gogh", r: "Un tableau plus signifiant que la longueur d'onde", n: "heidegger" },
+        { l: "Oscar Wilde", r: "La nature imite l'art : les brouillards de Londres", n: "wilde" },
+        { l: "Francastel", r: "Explorer l'univers d'une manière nouvelle", n: "francastel" },
+        { l: "Stravinsky", r: "Une musique dissonante qui ouvre des voies", n: "francastel" },
+        { l: "Proust", r: "Autant de mondes que d'artistes originaux", n: "proust-mondes" },
+        { l: "Klee", r: "L'art rend visible", n: "klee" }
+      ], explain: "Les références de la sous-partie « l'art nous apprend à voir »." }
+  ]);
+
+  add("sort", [
+    { part: 3, q: "Faire réaliser ou faire comprendre ? Classer chaque idée.",
+      buckets: ["L'art : faire réaliser", "La science : faire comprendre"],
+      items: [
+        { t: "Le jaune de Van Gogh, plus signifiant que la longueur d'onde", b: 0, n: "heidegger" },
+        { t: "Les brouillards de Londres vus par Turner et Monet", b: 0, n: "wilde" },
+        { t: "Le film de guerre qui fait saisir l'horreur", b: 0, n: "francastel" },
+        { t: "Les multiples facettes du monde", b: 0, n: "proust-mondes" },
+        { t: "La gravitation universelle, valable partout", b: 1, n: "art-science" },
+        { t: "Prévoir l'heure du lever du soleil", b: 1, n: "art-science" },
+        { t: "Une véracité qui n'a rien à voir avec l'opinion", b: 1, n: "art-science" }
+      ], explain: "L'art change le regard ; la science explique et prévoit." }
+  ]);
+
+  add("schema", [
+    { part: 3, layout: "flow", q: "Compléter le parcours « l'art nous apprend à voir ».",
+      nodes: [
+        { cap: "C", slot: "Le jaune de Van Gogh plus signifiant que la longueur d'onde", n: "heidegger" },
+        { cap: "C", slot: "La nature imite l'art : les brouillards de Londres", n: "wilde" },
+        { cap: "C", t: "L'art transforme notre rapport au monde" },
+        { cap: "C", slot: "Autant de mondes que d'artistes originaux", n: "proust-mondes" },
+        { cap: "C", slot: "L'art rend visible", n: "klee" },
+        { cap: "C", t: "La science fait comprendre le monde" }
+      ],
+      distract: ["L'art est une copie exacte du réel", "L'art donne une connaissance scientifique"],
+      explain: "L'art fait apercevoir ce qu'on n'avait pas remarqué ; la science, elle, explique." }
+  ]);
+
+  add("flash", [
+    { notion: "abstrait", f: "Qu'est-ce qui caractérise l'art abstrait, et pourquoi faut-il souvent l'expliquer ?", b: "Il ne figure rien et symbolise au plus haut point ce que ressent l'artiste ; sans image, le sens est inaccessible a priori (colonnes de Buren)." },
+    { notion: "heidegger", f: "Que montre Heidegger à partir du jaune du champ de blé de Van Gogh ?", b: "Le jaune du tableau est bien plus signifiant pour nous que la réalité physique de la couleur, une longueur d'onde." },
+    { notion: "wilde", f: "Comment comprendre la formule de Wilde sur les brouillards de Londres ?", b: "Non littéralement : Turner et Monet ont fait réaliser la teneur et la magnificence du brouillard, ils ont appris à le voir." },
+    { notion: "francastel", f: "Que dit Francastel du but de l'art, et quel exemple musical illustre le propos ?", b: "Non un double maniable de l'univers, mais l'explorer et l'informer d'une manière nouvelle ; Stravinsky, Le Sacre du printemps." },
+    { notion: "proust-mondes", f: "Que veut dire Proust par la multiplication des mondes grâce à l'art ?", b: "Autant de mondes à notre disposition qu'il y a d'artistes originaux : des facettes du monde réel, non des mondes imaginaires." },
+    { notion: "klee", f: "Que signifie « l'art rend visible » chez Klee ?", b: "L'art donne à voir ce à quoi l'on ne faisait pas attention : il change le regard, non les connaissances scientifiques." },
+    { notion: "art-science", f: "Pourquoi l'art a-t-il « perdu d'avance » face à la science, et pourquoi est-ce tant mieux ?", b: "Il n'a pas la rigueur scientifique (expliquer, prévoir) ; avec elle, ce ne serait plus de l'art." }
+  ]);
+
+  add("build", [
+    { part: 3, ns: ["heidegger", "wilde", "klee", "proust-mondes"], q: "L'art nous apprend-il à voir ?",
+      els: [
+        { t: "Un tableau peut être plus signifiant que la réalité physique (Van Gogh, Heidegger)", ok: true },
+        { t: "La nature « imite » l'art : les brouillards de Londres (Wilde, Turner, Monet)", ok: true },
+        { t: "L'art rend visible ce que l'on n'avait pas aperçu (Klee)", ok: true },
+        { t: "L'art multiplie les mondes, autant que d'artistes originaux (Proust)", ok: true },
+        { t: "Apprendre à voir, c'est suivre un apprentissage scientifique", ok: false, why: "L'art fait apercevoir ce à quoi l'on ne prêtait pas attention ; il ne fait pas comprendre, expliquer ou prévoir." },
+        { t: "Les peintres ont physiquement créé les brouillards de Londres", ok: false, why: "Ce serait prendre la formule de Wilde au sens littéral : les peintres ont appris à les percevoir." },
+        { t: "Kant : l'art est libéral, le métier est mercenaire", ok: false, why: "Hors sujet : cela concerne la différence entre art et métier." }
+      ],
+      prob: "L'art, qui invente et transforme, n'explique rien comme le fait la science : peut-il pourtant changer notre manière de voir le monde ?",
+      plan: ["L'art semble ne rien nous apprendre : moins précis que la science, il a perdu d'avance comme étape du savoir (Hegel, films historiques).", "Pourtant il fait réaliser ce que l'on n'avait pas aperçu : Van Gogh, Wilde, Klee.", "Il transforme notre rapport au monde et le multiplie (Francastel, Proust) ; la science, elle, le fait comprendre."],
+      cit: "L'art ne reproduit pas le visible ; il rend visible." }
+  ]);
+
   /* ---------------- RÉGLAGES ---------------- */
   const unit = { one: "partie", many: "parties", fem: true };
   const exam = { kind: "évaluation de philosophie", format: "une dissertation ou une explication de texte" };
@@ -1221,8 +1499,8 @@ Recto.add("l-art", (function () {
   ];
 
   /* ---------------- REPÈRES DE LECTURE ---------------- */
-  const authors = ["Léonard de Vinci", "Joan Miró", "Miró", "Kant", "Arthur Danto", "Danto", "Andy Warhol", "Warhol", "Duchamp", "Baudelaire", "Edgar Allan Poe", "Poe", "Hölderlin", "Léonard", "Schubert", "Mozart", "Beethoven", "Chopin", "Michel-Ange", "Shakespeare", "Molière", "Arthur Rimbaud", "Rimbaud", "Salieri", "Paul Valéry", "Valéry", "Marcel Proust", "Proust", "Rainer Maria Rilke", "Rilke", "Jules Supervielle", "Supervielle", "Ingres", "Goya", "André Malraux", "Malraux", "Lautréamont", "Spielberg", "Terrence Malick", "Malick", "Flaubert", "Chardin", "Hegel", "David Hume", "Hume", "Cicéron", "Platon", "Stendhal", "Ridley Scott", "Aristote", "Nelson Goodman", "Goodman", "Delacroix", "Rodin", "Pierre Reverdy", "Reverdy", "Debussy", "Kandinsky", "Abel Gance", "Céline Dion"];
-  const works = ["Critique de la faculté de juger", "Philosophie analytique et esthétique", "Neuvième Symphonie", "Contre Sainte-Beuve", "Variété", "Le Bain turc", "Saturne dévorant un de ses fils", "Les Chants de Maldoror", "Il faut sauver le soldat Ryan", "La Ligne rouge", "Hamlet", "Roméo et Juliette", "À la recherche du temps perdu", "Madame Bovary", "Esthétique", "La Joconde", "La République", "Le Rouge et le Noir", "Gladiator", "L'Avare", "La Liberté guidant le peuple", "La Poétique", "Manières de faire des mondes", "Le Penseur", "Les Stoïciens", "Avengers", "Bref"];
+  const authors = ["Léonard de Vinci", "Joan Miró", "Miró", "Kant", "Arthur Danto", "Danto", "Andy Warhol", "Warhol", "Duchamp", "Baudelaire", "Edgar Allan Poe", "Poe", "Hölderlin", "Léonard", "Schubert", "Mozart", "Beethoven", "Chopin", "Michel-Ange", "Shakespeare", "Molière", "Arthur Rimbaud", "Rimbaud", "Salieri", "Paul Valéry", "Valéry", "Marcel Proust", "Proust", "Rainer Maria Rilke", "Rilke", "Jules Supervielle", "Supervielle", "Ingres", "Goya", "André Malraux", "Malraux", "Lautréamont", "Spielberg", "Terrence Malick", "Malick", "Flaubert", "Chardin", "Hegel", "David Hume", "Hume", "Cicéron", "Platon", "Stendhal", "Ridley Scott", "Aristote", "Nelson Goodman", "Goodman", "Delacroix", "Rodin", "Pierre Reverdy", "Reverdy", "Debussy", "Kandinsky", "Abel Gance", "Céline Dion", "Heidegger", "Van Gogh", "Oscar Wilde", "Wilde", "Turner", "Monet", "Francastel", "Stravinsky", "Klee", "Bergson", "Maupassant", "Buren"];
+  const works = ["Critique de la faculté de juger", "Philosophie analytique et esthétique", "Neuvième Symphonie", "Contre Sainte-Beuve", "Variété", "Le Bain turc", "Saturne dévorant un de ses fils", "Les Chants de Maldoror", "Il faut sauver le soldat Ryan", "La Ligne rouge", "Hamlet", "Roméo et Juliette", "À la recherche du temps perdu", "Madame Bovary", "Esthétique", "La Joconde", "La République", "Le Rouge et le Noir", "Gladiator", "L'Avare", "La Liberté guidant le peuple", "La Poétique", "Manières de faire des mondes", "Le Penseur", "Les Stoïciens", "Avengers", "Bref", "Champ de blé aux corbeaux", "Le Sacre du printemps", "Le Temps retrouvé", "Théorie de l'art moderne", "Stargate"];
 
   /* ---------------- KIT DE CITATIONS ----------------
      Peu de citations du cours, choisies pour s'adapter à presque tous les sujets.

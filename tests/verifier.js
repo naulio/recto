@@ -23,7 +23,7 @@ const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "
 
 /* ------------------------------------------------------------------ */
 section("1. Tronc commun : contenus existants conservés");
-const expect = { "le-langage": [182, 29], "l-art": [162, 29], "discours-de-la-methode": [180, 24] };
+const expect = { "le-langage": [182, 29], "l-art": [209, 36], "discours-de-la-methode": [180, 24] };
 Object.keys(expect).forEach(id => {
   ok(BOOKS[id], "contenu chargé : " + id);
   if (!BOOKS[id]) return;
